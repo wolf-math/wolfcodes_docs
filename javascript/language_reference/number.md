@@ -1,5 +1,6 @@
 ---
 title: Number
+description: "Reference for JavaScript's Number type: numeric literals, floating-point precision, NaN and Infinity, and Number methods."
 sidebar_position: 2
 author:
   name: Aaron Wolf

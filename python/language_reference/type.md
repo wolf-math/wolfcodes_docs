@@ -1,5 +1,6 @@
 ---
 title: Type
+description: "Reference for Python's type: checking an object's type, type() vs. isinstance(), and creating classes dynamically."
 sidebar_position: 21
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: RegExp
+description: "Reference for JavaScript regular expressions: RegExp syntax, flags, and matching and replacing with string and RegExp methods."
 sidebar_position: 13
 author:
   name: Aaron Wolf

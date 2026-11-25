@@ -1,5 +1,6 @@
 ---
 title: "null"
+description: "Reference for JavaScript's null value: what it represents, how it differs from undefined, and how to check for it."
 sidebar_position: 7
 author:
   name: Aaron Wolf

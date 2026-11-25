@@ -1,5 +1,6 @@
 ---
 title: Promise
+description: "Reference for JavaScript's Promise: states, then/catch/finally, and combinators like Promise.all() and Promise.race()."
 sidebar_position: 18
 author:
   name: Aaron Wolf

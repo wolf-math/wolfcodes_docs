@@ -1,5 +1,6 @@
 ---
 title: Memoryview
+description: "Reference for Python's memoryview type: zero-copy access to the memory of bytes-like objects, slicing, and casting."
 sidebar_position: 12
 author:
   name: Aaron Wolf

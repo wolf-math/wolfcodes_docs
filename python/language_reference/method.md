@@ -1,5 +1,6 @@
 ---
 title: Method
+description: "Reference for Python method objects: how bound methods tie a function to an instance, introspection attributes, and dunder methods."
 sidebar_position: 23
 author:
   name: Aaron Wolf

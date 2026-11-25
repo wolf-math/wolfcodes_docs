@@ -1,5 +1,6 @@
 ---
 title: Async/await
+description: "Reference for JavaScript async functions and await: how they return Promises, error handling with try/catch, and running tasks in parallel."
 sidebar_position: 21
 author:
   name: Aaron Wolf

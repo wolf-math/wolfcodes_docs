@@ -1,5 +1,6 @@
 ---
 title: Array
+description: "Reference for JavaScript's Array: creating arrays, indexing, and every built-in method from push() and map() to reduce() and flat()."
 sidebar_position: 6
 author:
   name: Aaron Wolf

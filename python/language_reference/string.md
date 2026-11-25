@@ -1,5 +1,6 @@
 ---
 title: String
+description: "Reference for Python's str type: string literals, formatting, indexing and slicing, and every built-in string method."
 sidebar_position: 18
 date: 28 October 2025
 author:

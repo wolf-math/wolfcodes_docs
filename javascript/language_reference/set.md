@@ -1,5 +1,6 @@
 ---
 title: Set
+description: "Reference for JavaScript's Set: collections of unique values, membership checks, iteration, and every Set method."
 sidebar_position: 15
 author:
   name: Aaron Wolf

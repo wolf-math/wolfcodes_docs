@@ -1,5 +1,6 @@
 ---
 title: Keywords
+description: Reference for every reserved keyword in JavaScript, what each one does, and examples of how it is used.
 sidebar_position: 19
 author:
   name: Aaron Wolf

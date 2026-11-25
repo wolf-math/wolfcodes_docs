@@ -1,5 +1,6 @@
 ---
 title: Object
+description: "Reference for Python's object base class: what every object inherits, subclassing, attribute access hooks, and the descriptor protocol."
 sidebar_position: 14
 author:
   name: Aaron Wolf

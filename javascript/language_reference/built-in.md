@@ -1,5 +1,6 @@
 ---
 title: Built-in Functions and Global Objects
+description: Reference for JavaScript's built-in global functions like parseInt() and encodeURIComponent(), and global objects like Math, JSON, and console.
 sidebar_position: 1
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: BigInt
+description: "Reference for JavaScript's BigInt type: arbitrary-precision integers, literal syntax, supported operations, and mixing with Number."
 sidebar_position: 10
 author:
   name: Aaron Wolf

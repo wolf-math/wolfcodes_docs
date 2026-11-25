@@ -1,5 +1,6 @@
 ---
 title: Dict
+description: "Reference for Python's dict type: creating dictionaries, accessing and updating keys, and every built-in dict method."
 sidebar_position: 6
 author:
   name: Aaron Wolf

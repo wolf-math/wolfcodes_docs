@@ -1,5 +1,6 @@
 ---
 title: Date
+description: "Reference for JavaScript's Date object: creating dates, getting and setting components, formatting, and common time zone pitfalls."
 sidebar_position: 12
 author:
   name: Aaron Wolf

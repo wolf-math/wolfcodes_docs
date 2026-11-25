@@ -1,5 +1,6 @@
 ---
 title: Bytearray
+description: Reference for Python's bytearray type, a mutable sequence of bytes, with its constructors, methods, and common use cases.
 sidebar_position: 4
 author:
   name: Aaron Wolf

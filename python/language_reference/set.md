@@ -1,5 +1,6 @@
 ---
 title: Set
+description: "Reference for Python's set type: creating sets, membership tests, set operations like union and intersection, and set methods."
 sidebar_position: 16
 author:
   name: Aaron Wolf

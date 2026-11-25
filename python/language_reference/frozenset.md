@@ -1,5 +1,6 @@
 ---
 title: Frozenset
+description: Reference for Python's frozenset type, an immutable and hashable set, with its operations and methods.
 sidebar_position: 9
 author:
   name: Aaron Wolf

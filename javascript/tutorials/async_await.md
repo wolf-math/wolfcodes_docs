@@ -3,7 +3,7 @@ slug: async-await
 title: "Async / Await"
 author: Aaron Wolf
 description: A practical guide to writing readable, reliable asynchronous JavaScript using async and await.
-sidebar_position: 1
+sidebar_position: 2
 license:
   type: CC BY-NC 4.0
   attribution_required: true
@@ -18,7 +18,7 @@ The primary advantages of `async` / `await` are clearer intent, simpler error ha
 
 ## Example
 
-Recall our earlier `fetch` example written using [Promises](/projects/javascript/promises-fetch).
+Recall our earlier `fetch` example written using [Promises](/javascript/tutorials/promises-fetch).
 
 ```javascript
 fetch('https://jsonplaceholder.typicode.com/todos/1')

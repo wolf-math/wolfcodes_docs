@@ -1,5 +1,6 @@
 ---
 title: None
+description: "Reference for Python's None object: what it represents, checking for it with is, and common patterns that use it."
 sidebar_position: 13
 author:
   name: Aaron Wolf

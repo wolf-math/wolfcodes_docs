@@ -1,5 +1,6 @@
 ---
 title: Function
+description: "Reference for Python function objects: defining functions, parameters and arguments, return values, and function attributes."
 sidebar_position: 22
 author:
   name: Aaron Wolf

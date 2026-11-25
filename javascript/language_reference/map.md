@@ -1,5 +1,6 @@
 ---
 title: Map
+description: "Reference for JavaScript's Map: key-value collections with keys of any type, insertion order, and every Map method."
 sidebar_position: 14
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: Function
+description: "Reference for JavaScript functions: declarations, expressions, arrow functions, parameters, this binding, and Function methods."
 sidebar_position: 11
 author:
   name: Aaron Wolf

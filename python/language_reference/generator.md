@@ -1,5 +1,6 @@
 ---
 title: Generator
+description: "Reference for Python generators: yield, generator expressions, lazy iteration, and generator methods like send() and close()."
 sidebar_position: 25
 author:
   name: Aaron Wolf

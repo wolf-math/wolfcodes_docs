@@ -1,5 +1,6 @@
 ---
 title: String
+description: "Reference for JavaScript's String type: literals and template strings, indexing, and every built-in string method."
 sidebar_position: 3
 author:
   name: Aaron Wolf

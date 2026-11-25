@@ -1,5 +1,6 @@
 ---
 title: Keywords
+description: Reference for every reserved keyword in Python, what each one does, and examples of how it is used.
 sidebar_position: 20
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: Undefined
+description: "Reference for JavaScript's undefined value: where it comes from, how it differs from null, and how to check for it."
 sidebar_position: 8
 author:
   name: Aaron Wolf

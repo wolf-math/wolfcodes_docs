@@ -1,8 +1,9 @@
 ---
 slug: samba-server-setup
 title: "Setting Up Samba Server for File Sharing"
-sidebar_position: 2
-authors: Aaron Wolf
+sidebar_position: 4
+author: Aaron Wolf
+description: Set up a Samba server on Linux to share files with every device on your home network.
 license:
   type: CC BY-NC 4.0
   attribution_required: true

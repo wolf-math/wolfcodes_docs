@@ -1,5 +1,6 @@
 ---
 title: Boolean
+description: "Reference for JavaScript's Boolean type: true and false, truthy and falsy values, and converting values with Boolean()."
 sidebar_position: 4
 author:
   name: Aaron Wolf

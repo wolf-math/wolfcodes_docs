@@ -1,5 +1,6 @@
 ---
 title: WeakSet
+description: "Reference for JavaScript's WeakSet: weakly held collections of objects, their methods, and common use cases."
 sidebar_position: 17
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: Class
+description: "Reference for JavaScript classes: constructors, methods, getters and setters, static and private members, and inheritance with extends."
 sidebar_position: 20
 author:
   name: Aaron Wolf

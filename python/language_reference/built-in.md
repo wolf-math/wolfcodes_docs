@@ -1,5 +1,6 @@
 ---
 title: Built-in Functions
+description: Reference for Python's built-in functions, such as print(), len(), range(), and sorted(), that are always available without an import.
 sidebar_position: 1
 author:
   name: Aaron Wolf

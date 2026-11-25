@@ -1,5 +1,6 @@
 ---
 title: List
+description: "Reference for Python's list type: creating lists, indexing and slicing, and every built-in list method."
 sidebar_position: 11
 author:
   name: Aaron Wolf

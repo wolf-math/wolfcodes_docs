@@ -1,5 +1,6 @@
 ---
 title: Complex
+description: "Reference for Python's complex number type: creating complex values, real and imaginary parts, and supported arithmetic."
 sidebar_position: 5
 author:
   name: Aaron Wolf

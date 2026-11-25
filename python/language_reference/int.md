@@ -1,5 +1,6 @@
 ---
 title: Int
+description: "Reference for Python's int type: integer literals, arbitrary precision, arithmetic and bitwise operations, and int methods."
 sidebar_position: 10
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: Tuple
+description: "Reference for Python's tuple type: creating tuples, immutability, packing and unpacking, and tuple methods."
 sidebar_position: 19
 author:
   name: Aaron Wolf

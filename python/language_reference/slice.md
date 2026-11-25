@@ -1,5 +1,6 @@
 ---
 title: Slice
+description: "Reference for Python's slice objects and slicing syntax: start, stop, and step, negative indices, and slice()."
 sidebar_position: 17
 author:
   name: Aaron Wolf

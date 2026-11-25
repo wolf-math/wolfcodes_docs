@@ -1,5 +1,6 @@
 ---
 title: Float
+description: "Reference for Python's float type: floating-point literals, precision and rounding behavior, special values, and float methods."
 sidebar_position: 8
 date: 28 October 2025
 author:

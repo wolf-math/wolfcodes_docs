@@ -1,5 +1,6 @@
 ---
 title: Coroutine
+description: "Reference for Python coroutines: async def, await, how coroutine objects behave, and how they run in an event loop."
 sidebar_position: 24
 author:
   name: Aaron Wolf

@@ -1,5 +1,6 @@
 ---
 title: Symbol
+description: "Reference for JavaScript's Symbol type: unique identifiers, well-known symbols, and using symbols as property keys."
 sidebar_position: 9
 author:
   name: Aaron Wolf

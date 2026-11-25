@@ -2,7 +2,7 @@
 slug: promises-fetch
 title: "Promises and Fetch"
 author: Aaron Wolf
-sidebar_position: 3
+sidebar_position: 1
 license:
   type: CC BY-NC 4.0
   attribution_required: true

@@ -1,5 +1,6 @@
 ---
 title: WeakMap
+description: "Reference for JavaScript's WeakMap: object-keyed maps that don't prevent garbage collection, and when to use them."
 sidebar_position: 16
 author:
   name: Aaron Wolf

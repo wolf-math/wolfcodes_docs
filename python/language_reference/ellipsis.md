@@ -1,5 +1,6 @@
 ---
 title: Ellipsis
+description: "Reference for Python's Ellipsis object (...), and where it's used: placeholders, type hints, and slicing."
 sidebar_position: 7
 author:
   name: Aaron Wolf

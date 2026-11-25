@@ -1,8 +1,9 @@
 ---
-slug: adding-stoarge-linux
+slug: adding-storage-linux
 title: "Adding Storage to a Linux Server"
-authors: Aaron Wolf
-sidebar_position: 1
+author: Aaron Wolf
+description: How to add a new HDD, SSD, or flash drive to a Linux machine — partitioning, formatting, and mounting it permanently.
+sidebar_position: 3
 license:
   type: CC BY-NC 4.0
   attribution_required: true
@@ -14,7 +15,7 @@ Maybe you have a home server that you'd like to have some more storage space on.
 
 I'm doing this exercise with a blank flash drive. If you'd also like to practice with a blank flash drive make sure it is unformatted.
 
-#Step 1: Find out the name of your new drive.
+## Step 1: Find out the name of your new drive.
 
 Prior to installing the new drive, open the terminal and run `sudo fdisk -l`. There you will see all of the drives and their names. I have a single NVME drive on my laptop, so the output looks like this...
 
@@ -28,7 +29,7 @@ Physically install the new drive then run `sudo fdisk -l` again to see what's ne
 
 My new drive is called `sdc`. So all of my actions henceforth will be on `sdc`. This drive is completely blank, it is not formatted at all, so I need to format the drive.
 
-#Step 2: Format the Drive (optional if your drive is already formatted)
+## Step 2: Format the Drive (optional if your drive is already formatted)
 
 **Warning: This step will wipe anything that might be on the drive. Skip this step if your drive already has information that you'd like to be available upon mounting.**
 
@@ -58,7 +59,7 @@ Lastly we will make an `ext4` partition.
 
 ![Alt Text](https://dev-to-uploads.s3.amazonaws.com/i/nz9iki3xb51fc1todhyn.png) 
 
-#Step 3: Mount the Drive
+## Step 3: Mount the Drive
 
 Most of the time drives are mounted to `/mnt`, but you can really mount this disk wherever you want. If you want more space in your home directory you'd mount to `/home/[username]/`, replacing `[username]` with whatever user you want to add storage to. I'm (theoretically) working on a server, so I'm mounting my drive to a directory in `/mnt` that I've named `newdir`. I personally think it's good practice to have a directory specific to the drive you want to mount.
 
@@ -74,7 +75,7 @@ To unmount the drive we use the `umount` command.
 
 Again `df -h` will show the change.
 
-#Step 4: Making mounting permanent
+## Step 4: Making mounting permanent
 
 If you reboot your machine (assuming you didn't use the `umount` command above) you'll notice that the drive is no longer there. In order to make this a permanent mount you'll need to edit the configuration file `etc/fstab`. This file is read at boot so it knows which drives to mount where. You'll see the root file system already there.
 
@@ -96,5 +97,5 @@ Add a new line. You can use spaces or tabs between the values. The first value i
 
 If you get no output you're good to go. If however you get a warning make sure to go back and check your work.
 
-#Now you're done.
+## Now you're done.
 Enjoy your new expanded storage.

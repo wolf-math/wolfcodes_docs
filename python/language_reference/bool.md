@@ -1,5 +1,6 @@
 ---
 title: Bool
+description: "Reference for Python's bool type: True and False, truthiness rules, conversion with bool(), and how booleans relate to integers."
 sidebar_position: 2
 author:
   name: Aaron Wolf

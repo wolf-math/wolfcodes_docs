@@ -1,5 +1,6 @@
 ---
 title: Range
+description: "Reference for Python's range type: start, stop, and step arguments, lazy evaluation, and using ranges in loops."
 sidebar_position: 15
 author:
   name: Aaron Wolf

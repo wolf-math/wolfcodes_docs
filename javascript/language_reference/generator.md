@@ -1,5 +1,6 @@
 ---
 title: Generator
+description: "Reference for JavaScript generators: function*, yield, the iterator protocol, and generator methods like next() and return()."
 sidebar_position: 22
 author:
   name: Aaron Wolf

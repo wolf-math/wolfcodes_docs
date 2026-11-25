@@ -1,5 +1,6 @@
 ---
 title: Object
+description: "Reference for JavaScript objects: creating objects, properties and methods, prototypes, and static Object methods like Object.keys()."
 sidebar_position: 5
 author:
   name: Aaron Wolf

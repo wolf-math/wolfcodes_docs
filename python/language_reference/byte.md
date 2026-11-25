@@ -1,5 +1,6 @@
 ---
 title: Byte
+description: "Reference for Python's immutable bytes type: creating byte strings, encoding and decoding text, and common bytes methods."
 sidebar_position: 3
 author:
   name: Aaron Wolf

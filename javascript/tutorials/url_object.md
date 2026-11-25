@@ -1,8 +1,9 @@
 ---
 slug: the-url-object
 title: "The URL Object"
-authors: Aaron Wolf
-sidebar_position: 2
+author: Aaron Wolf
+description: How to parse, inspect, and build URLs in JavaScript with the built-in URL object, including a real API request example.
+sidebar_position: 3
 license:
   type: CC BY-NC 4.0
   attribution_required: true
