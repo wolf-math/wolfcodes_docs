@@ -3,7 +3,7 @@ title: Cryptography
 sidebar_label: Cryptography Home
 sidebar_position: 0
 hide_table_of_contents: true
-description: Conceptual and hands-on introductions to the cryptography behind secure communication — key exchange, public-key encryption, and hashing.
+description: Conceptual and hands-on introductions to cryptography, from the Caesar cipher and Enigma to key exchange, RSA, elliptic curves, hashes, signatures, post-quantum cryptography, and how HTTPS, SSH, and VPNs put it all together.
 author:
   name: Aaron Wolf
   url: https://wolfcodes.dev
@@ -16,13 +16,37 @@ source:
 
 import Link from '@docusaurus/Link';
 
-Welcome to the Cryptography section. These articles explain the ideas behind the algorithms that keep modern communication secure, with a focus on building intuition first and then working through the math by hand.
+## What is cryptography?
 
-## Key exchange and encryption
+**Cryptography** is the science of protecting information so that only the right people can read it, change it, or claim to have written it. Every time you load a website, push code to GitHub, log in to a server, or send a message, cryptography is working in the background.
 
-- <Link to="/cryptography/diffie-hellman-key-exchange">Diffie-Hellman Key Exchange</Link>
-- <Link to="/cryptography/rsa">RSA Encryption</Link>
+### Classical ciphers
 
-## Hashing
+- <Link to="/cryptography/caesar-and-enigma">Caesar Cipher and Enigma</Link>: symmetric ciphers, from a simple letter shift to the World War II rotor machine, and how both were broken
 
-- <Link to="/cryptography/hashes">Hashes</Link>
+### Key exchange and public-key encryption
+
+- <Link to="/cryptography/diffie-hellman-key-exchange">Diffie-Hellman Key Exchange</Link>: agree on a shared secret without ever sending it
+- <Link to="/cryptography/rsa">RSA Encryption</Link>: public-key encryption built on the difficulty of factoring large numbers
+- <Link to="/cryptography/elliptic-curves">Elliptic Curve Cryptography</Link>: the same jobs with much smaller keys, and the modern default
+
+### Hashing and signatures
+
+- <Link to="/cryptography/hashes">Hashes</Link>: one-way fingerprints of data, used for passwords, downloads, and integrity checks
+- <Link to="/cryptography/digital-signatures">Digital Signatures</Link>: prove who sent a message, plus certificates and the chain of trust
+
+### Attacks and the future
+
+- <Link to="/cryptography/breaking-rsa">Breaking RSA</Link>: cracking small keys, real-world implementation mistakes, quantum computers, and post-quantum cryptography
+
+### Putting it all together
+
+- <Link to="/cryptography/https">How HTTPS Works</Link>: what happens behind the padlock in your browser
+- <Link to="/cryptography/ssh">How SSH Works</Link>: host keys, fingerprints, and why key pairs beat passwords
+- <Link to="/cryptography/vpn">How VPNs Work</Link>: encrypted tunnels, WireGuard, and mesh VPNs like Tailscale
+
+## Before you start
+
+- **Python:** The examples use beginner-friendly Python. If you're new to it, start with the <Link to="/python/guides/">Python Guides</Link>.
+- **Math:** No advanced math needed. Modular arithmetic, the "clock math" behind most of these algorithms, is explained as it comes up.
+- **Code:** You can clone the [encryption demo repo](https://github.com/wolf-math/encryption-demo) to experiment with the code from these articles. Some later examples use the [`cryptography`](https://cryptography.io/) package (`pip install cryptography`).
