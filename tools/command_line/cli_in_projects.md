@@ -37,7 +37,7 @@ The command line and editor are **partners**, not competitors.
 
 ## Git: version control from the CLI
 
-[Git](/git_github/fundamentals) is primarily a command line tool, even if your editor adds buttons on top.
+[Git](/tools/git_github/fundamentals) is primarily a command line tool, even if your editor adds buttons on top.
 
 Common commands:
 
@@ -59,7 +59,7 @@ git commit -m "Describe what changed and why"
 git push
 ```
 
-Learn more about these commands in the [Git basics guide](/git_github/local_git).
+Learn more about these commands in the [Git basics guide](/tools/git_github/local_git).
 
 Why the CLI is a good fit for Git:
 

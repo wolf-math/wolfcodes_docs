@@ -16,7 +16,7 @@ Linux uses users, groups, file ownership, and permissions to decide who can read
 
 This page is a practical overview. It is not a full permissions reference, but it should give you a reliable mental model for understanding ownership and elevated access on a Linux system.
 
-If you want a refresher on basic read, write, and execute permissions, read [Permissions (Just Enough)](/dev_env/command_line/permissions_basics) first. This page focuses on how those permissions fit into Linux system behavior.
+If you want a refresher on basic read, write, and execute permissions, read [Permissions (Just Enough)](/tools/command_line/permissions_basics) first. This page focuses on how those permissions fit into Linux system behavior.
 
 ## What are users, groups, ownership, and `sudo`?
 
@@ -69,8 +69,8 @@ ls -ld /some/directory
 
 If you want a fuller explanation of these commands, refer back to:
 
-- [Permissions (Just Enough)](/dev_env/command_line/permissions_basics)
-- [Files and Directories](/dev_env/command_line/files_directories)
+- [Permissions (Just Enough)](/tools/command_line/permissions_basics)
+- [Files and Directories](/tools/command_line/files_directories)
 
 For this page, the important point is what these commands tell you:
 

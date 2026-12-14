@@ -14,7 +14,7 @@ source:
 
 The Linux filesystem layout is the directory structure Linux uses to organize user files, system configuration, installed software, logs, devices, and temporary data. If you use Linux from the terminal, the top-level directories are worth learning because they tell you what kind of path you are looking at and how carefully you should treat it.
 
-If you want a refresher on paths and directory trees in general, read [Files and Directories](/dev_env/command_line/files_directories) first. This page is a Linux-specific overview.
+If you want a refresher on paths and directory trees in general, read [Files and Directories](/tools/command_line/files_directories) first. This page is a Linux-specific overview.
 
 ## What is the Linux filesystem layout?
 
