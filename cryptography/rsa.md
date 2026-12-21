@@ -3,7 +3,7 @@ slug: rsa
 title: "RSA Encryption"
 author: Aaron Wolf
 description: A conceptual and hands-on introduction to the RSA public-key encryption algorithm.
-sidebar_position: 2
+sidebar_position: 3
 license:
   type: CC BY-NC 4.0
   attribution_required: true

@@ -3,7 +3,7 @@ slug: hashes
 title: "Hashes"
 author: Aaron Wolf
 description: An introduction to cryptographic hash functions, their properties, and how they are used in practice.
-sidebar_position: 3
+sidebar_position: 4
 license:
   type: CC BY-NC 4.0
   attribution_required: true

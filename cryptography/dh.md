@@ -3,7 +3,7 @@ slug: diffie-hellman-key-exchange
 title: "Diffie-Hellman Key Exchange"
 description: A conceptual and hands-on introduction to the Diffie-Hellman key exchange algorithm.
 author: Aaron Wolf
-sidebar_position: 1
+sidebar_position: 2
 license:
   type: CC BY-NC 4.0
   attribution_required: true
