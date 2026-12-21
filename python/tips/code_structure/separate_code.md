@@ -37,7 +37,7 @@ The counting logic is simple, but testing it now requires a file on disk or extr
 
 ## Pull the logic into its own function
 
-```python
+```python runnable
 def count_error_lines(lines: list[str]) -> int:
     return sum(1 for line in lines if "ERROR" in line)
 
@@ -49,7 +49,7 @@ def count_errors_in_file(path: str) -> int:
 
 Now the logic can be tested with plain input values:
 
-```python
+```python runnable
 lines = ["INFO started", "ERROR failed", "ERROR retried"]
 print(count_error_lines(lines))
 ```

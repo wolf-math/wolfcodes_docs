@@ -19,7 +19,7 @@ source:
 
 One of its most useful features is the `@contextmanager` decorator:
 
-```python
+```python runnable
 from contextlib import contextmanager
 
 
@@ -34,7 +34,7 @@ def log_block(name: str):
 
 Now you can use it with `with`:
 
-```python
+```python runnable
 with log_block("job"):
     print("running")
 ```

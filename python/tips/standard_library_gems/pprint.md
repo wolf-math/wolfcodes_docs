@@ -17,7 +17,7 @@ source:
 
 ## What is `pprint`?
 
-```python
+```python runnable
 from pprint import pprint
 
 data = {"users": [{"name": "Ada", "roles": ["admin", "editor"]}]}

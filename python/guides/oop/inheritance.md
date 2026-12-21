@@ -46,7 +46,7 @@ Used well, inheritance makes code easier to reuse and extend. Used poorly, it ca
 
 ## Basic single inheritance
 
-```python
+```python runnable
 class Animal:
     def __init__(self, name):
         self.name = name
@@ -65,7 +65,7 @@ class Cat(Animal):
 
 **Usage:**
 
-```python
+```python runnable
 pets = [Dog("Fido"), Cat("Whiskers")]
 
 for pet in pets:
@@ -83,7 +83,7 @@ for pet in pets:
 
 When you override `__init__` or other methods, you often want to call the base class implementation as part of the subclass’s work. Use `super()` to do that:
 
-```python
+```python runnable
 class Animal:
     def __init__(self, name):
         self.name = name
@@ -96,7 +96,7 @@ class Dog(Animal):
 
 **Usage:**
 
-```python
+```python runnable
 d = Dog("Fido", "Labrador")
 print(d.name)   # 'Fido'  (from Animal)
 print(d.breed)  # 'Labrador'  (defined in Dog)
@@ -108,7 +108,7 @@ print(d.breed)  # 'Labrador'  (defined in Dog)
 
 You can create inheritance chains where a subclass inherits from another subclass, forming multiple levels:
 
-```python
+```python runnable
 class Animal:
     def __init__(self, name):
         self.name = name
@@ -138,7 +138,7 @@ class Tuna(Fish):
 
 **Usage:**
 
-```python
+```python runnable
 tuna = Tuna("Bluefin", "saltwater", 45)
 print(tuna.name)        # "Bluefin" (from Animal)
 print(tuna.water_type)  # "saltwater" (from Fish)
@@ -162,7 +162,7 @@ Multilevel inheritance is useful when you have a natural hierarchy, but keep it 
 
 Subclasses can **override** methods from their base class to change behavior.
 
-```python
+```python runnable
 class Shape:
     def area(self):
         raise NotImplementedError("Subclasses must implement area()")
@@ -186,7 +186,7 @@ class Circle(Shape):
 
 **Usage:**
 
-```python
+```python runnable
 shapes = [Rectangle(2, 3), Circle(1)]
 
 for s in shapes:
@@ -203,7 +203,7 @@ This is the foundation of [**polymorphism**](./polymorphism): different subclass
 
 Sometimes you want to *add* behavior to the base method rather than completely replace it:
 
-```python
+```python runnable
 class Logger:
     def log(self, message):
         print(f"[LOG] {message}")
@@ -217,7 +217,7 @@ class TimestampLogger(Logger):
 
 Usage:
 
-```python
+```python runnable
 l = TimestampLogger()
 l.log("System started")
 # [LOG] 2025-01-01T12:00:00: System started
@@ -263,7 +263,7 @@ Keep hierarchies shallow and favor composition when inheritance doesn’t clearl
 
 Python supports **multiple inheritance**. A class can inherit from more than one base class:
 
-```python
+```python runnable
 class Logger:
     def log(self, message):
         print(f"[LOG] {message}")
@@ -279,7 +279,7 @@ class LoggedSerializer(Logger, Serializer):
 
 **Usage:**
 
-```python
+```python runnable
 ls = LoggedSerializer()
 ls.log("Saving data")
 print(ls.serialize({"x": 1}))
@@ -305,9 +305,16 @@ super()                   # call base class methods in a cooperative way
 
 Example:
 
-```python
-issubclass(Dog, Animal)   # True
-isinstance(Dog("Fido"), Animal)  # True
+```python runnable
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+class Dog(Animal):
+    pass
+
+print(issubclass(Dog, Animal))           # True
+print(isinstance(Dog("Fido"), Animal))  # True
 ```
 
 ## Summary

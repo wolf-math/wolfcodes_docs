@@ -19,7 +19,7 @@ source:
 
 `bisect` finds insertion points in sorted lists:
 
-```python
+```python runnable
 from bisect import bisect_left
 
 scores = [10, 20, 30, 40]
@@ -35,7 +35,7 @@ print(index)
 
 `heapq` maintains a heap, which is useful for priority queues and top-N problems:
 
-```python
+```python runnable
 import heapq
 
 values = [5, 1, 8, 3]

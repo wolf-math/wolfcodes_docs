@@ -19,7 +19,7 @@ source:
 
 In Python, almost everything is an object: strings, lists, functions, even modules and classes themselves.
 
-```python
+```python runnable
 name = "Alice"
 print(name.upper())   # 'ALICE'  (method on a string object)
 ```
@@ -91,7 +91,7 @@ Two more key ideas in OOP:
 
 Example of simple inheritance:
 
-```python
+```python runnable
 class Animal:
     def speak(self):
         return "Some sound"

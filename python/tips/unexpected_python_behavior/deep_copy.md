@@ -17,7 +17,7 @@ Copying a container does not always copy the objects inside it. In Python, shall
 
 This looks like a safe copy:
 
-```python
+```python runnable
 original = {"items": [1, 2, 3]}
 copied = original.copy()
 
@@ -51,7 +51,7 @@ The outer object is new, but the inner mutable values are shared.
 
 ## Use `deepcopy()` when you truly need independence
 
-```python
+```python runnable
 from copy import deepcopy
 
 original = {"items": [1, 2, 3]}

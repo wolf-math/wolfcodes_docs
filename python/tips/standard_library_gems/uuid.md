@@ -17,7 +17,7 @@ source:
 
 ## What is `uuid`?
 
-```python
+```python runnable
 import uuid
 
 value = uuid.uuid4()

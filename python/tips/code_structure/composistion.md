@@ -55,7 +55,7 @@ That is often a sign that behavior should be combined rather than inherited.
 
 With composition, one object can delegate part of the work to another:
 
-```python
+```python runnable
 class FileLogger:
     def log(self, message: str) -> None:
         print(f"[file] {message}")

@@ -17,7 +17,7 @@ source:
 
 ## Why it is useful
 
-```python
+```python runnable
 import timeit
 
 duration = timeit.timeit("sum(range(100))", number=10000)

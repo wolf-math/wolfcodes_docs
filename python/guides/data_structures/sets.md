@@ -80,7 +80,7 @@ evens = {x for x in range(10) if x % 2 == 0}  # {0, 2, 4, 6, 8}
 
 Sets automatically remove duplicates:
 
-```python
+```python runnable
 numbers = {1, 2, 2, 3, 3, 3}
 print(numbers)  # {1, 2, 3}
 
@@ -104,7 +104,7 @@ unique_names = set(names)  # {'Alice', 'Bob', 'Charlie'}
 
 Add a single item:
 
-```python
+```python runnable
 fruits = {'apple', 'banana'}
 fruits.add('orange')
 print(fruits)  # {'apple', 'banana', 'orange'}
@@ -118,7 +118,7 @@ print(fruits)  # {'apple', 'banana', 'orange'} (unchanged)
 
 Add multiple items from another iterable:
 
-```python
+```python runnable
 fruits = {'apple', 'banana'}
 fruits.update(['orange', 'grape'])
 print(fruits)  # {'apple', 'banana', 'orange', 'grape'}
@@ -133,7 +133,7 @@ fruits.update(['kiwi'], {'mango', 'papaya'})
 
 Remove a specific item (raises `KeyError` if not found):
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 fruits.remove('banana')
 print(fruits)  # {'apple', 'orange'}
@@ -145,7 +145,7 @@ fruits.remove('grape')  # KeyError: 'grape'
 
 Remove a specific item (no error if not found):
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 fruits.discard('banana')
 print(fruits)  # {'apple', 'orange'}
@@ -157,7 +157,7 @@ fruits.discard('grape')  # No error, just does nothing
 
 Remove and return an arbitrary item (raises `KeyError` if empty):
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 item = fruits.pop()
 print(item)    # One of the items (order is arbitrary)
@@ -172,7 +172,7 @@ Since sets are unordered, `pop()` removes an arbitrary element. The order may va
 
 Remove all items:
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 fruits.clear()
 print(fruits)  # set()
@@ -262,7 +262,7 @@ set1.symmetric_difference_update(set2)  # Symmetric difference
 
 Get the number of items with [`len()`](../../language_reference/built-in#len):
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 print(len(fruits))  # 3
 ```
@@ -271,12 +271,12 @@ print(len(fruits))  # 3
 
 Check if an item exists using `in` (very fast for sets):
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 
-'apple' in fruits     # True
-'grape' in fruits     # False
-'grape' not in fruits # True
+print('apple' in fruits)     # True
+print('grape' in fruits)     # False
+print('grape' not in fruits) # True
 ```
 
 :::tip
@@ -287,7 +287,7 @@ Membership testing with `in` is very efficient for sets (O(1) average case), muc
 
 Loop through items with [`for`](/python/guides/control_flow/for_loops) loops:
 
-```python
+```python runnable
 fruits = {'apple', 'banana', 'orange'}
 
 for fruit in fruits:
@@ -304,30 +304,30 @@ Since sets are unordered, the iteration order may vary. Don't rely on a specific
 
 Check if one set is contained in another:
 
-```python
+```python runnable
 set1 = {1, 2, 3}
 set2 = {1, 2, 3, 4, 5}
 
-set1.issubset(set2)    # True
-set1 <= set2           # True (also checks for strict subset)
-set1 < set2            # True (strict subset)
+print(set1.issubset(set2))    # True
+print(set1 <= set2)           # True (also checks for strict subset)
+print(set1 < set2)            # True (strict subset)
 
-set2.issuperset(set1)  # True
-set2 >= set1           # True
-set2 > set1            # True (strict superset)
+print(set2.issuperset(set1))  # True
+print(set2 >= set1)           # True
+print(set2 > set1)            # True (strict superset)
 ```
 
 ### Disjoint sets
 
 Check if two sets have no elements in common:
 
-```python
+```python runnable
 set1 = {1, 2, 3}
 set2 = {4, 5, 6}
 set3 = {3, 4, 5}
 
-set1.isdisjoint(set2)  # True (no common elements)
-set1.isdisjoint(set3)  # False (both have elements)
+print(set1.isdisjoint(set2))  # True (no common elements)
+print(set1.isdisjoint(set3))  # False (both have elements)
 ```
 
 ## Useful set methods
@@ -336,7 +336,7 @@ set1.isdisjoint(set3)  # False (both have elements)
 
 Create a copy of a set:
 
-```python
+```python runnable
 original = {1, 2, 3}
 copied = original.copy()
 copied.add(4)
@@ -412,7 +412,7 @@ See the [lists guide](./lists) and [tuples guide](./tuples) for more details.
 - **Use frozensets for immutable sets**: If you need a set as a dictionary key, use [`frozenset()`](../../language_reference/frozenset)
 - **Be aware of hashability**: Only hashable types (immutable types) can be set elements
 
-```python
+```python runnable
 # Good: Hashable types
 valid_set = {1, 2, 3, 'a', 'b', (1, 2)}  # Works
 

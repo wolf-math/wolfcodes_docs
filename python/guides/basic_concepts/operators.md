@@ -168,7 +168,7 @@ These operators perform an operation and assign the result back to the variable:
 
 ### Examples
 
-```python
+```python runnable
 # Instead of writing:
 count = 5
 count = count + 1
@@ -258,7 +258,7 @@ When in doubt, use parentheses to make your intent clear!
 
 ### Incrementing and decrementing
 
-```python
+```python runnable
 count = 0
 count += 1    # Increment by 1
 count += 1    # Increment by 1 again
@@ -270,7 +270,7 @@ print(count)  # 1
 
 ### Checking ranges
 
-```python
+```python runnable
 age = 25
 
 if age >= 18 and age <= 65:
@@ -279,7 +279,7 @@ if age >= 18 and age <= 65:
 
 ### Calculating with variables
 
-```python
+```python runnable
 price = 10.50
 quantity = 3
 total = price * quantity
@@ -446,7 +446,7 @@ When comparing strings that look like numbers, Python compares them as text, not
 2. **Be careful with string comparisons**: If you're comparing numbers stored as strings, convert them first.
 
 3. **Use `str()` for string formatting**: When combining numbers with strings, convert numbers to strings first:
-   ```python
+   ```python runnable
    # Good
    message = "I have " + str(count) + " items"
    

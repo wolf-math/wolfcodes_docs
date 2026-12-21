@@ -33,7 +33,7 @@ This style is easy to get wrong when:
 
 ## Prefer `Path` objects
 
-```python
+```python runnable
 from pathlib import Path
 
 filename = "settings"
@@ -54,7 +54,7 @@ The `/` operator joins path segments in a readable way, and the result is still 
 
 `pathlib` keeps file operations and path operations close together:
 
-```python
+```python runnable
 from pathlib import Path
 
 path = Path("data") / "report.txt"

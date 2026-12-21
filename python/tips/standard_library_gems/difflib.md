@@ -19,7 +19,7 @@ source:
 
 One of its simplest tools is `unified_diff`:
 
-```python
+```python runnable
 from difflib import unified_diff
 
 before = ["name=alice\n", "role=user\n"]

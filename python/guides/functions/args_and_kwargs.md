@@ -14,7 +14,7 @@ source:
 
 `*args` and `**kwargs` are special syntax in Python that allow functions to accept a variable number of arguments. The `*args` collects extra positional arguments into a tuple, while `**kwargs` collects extra keyword arguments into a dictionary. The names `args` and `kwargs` are just conventions, so you can use any names you want, but the `*` and `**` operators are what make them work.
 
-```python
+```python runnable
 def example(*args, **kwargs):
     print("Positional arguments:", args)
     print("Keyword arguments:", kwargs)
@@ -47,7 +47,7 @@ The `*args` syntax collects any number of positional arguments into a tuple. The
 
 ### Basic `*args` example
 
-```python
+```python runnable
 def sum_all(*args):
     """Sum all provided numbers."""
     total = 0
@@ -63,7 +63,7 @@ print(sum_all())                # 0
 
 Inside the function, `args` is a tuple containing all the positional arguments passed to the function:
 
-```python
+```python runnable
 def show_args(*args):
     print(f"Type: {type(args)}")
     print(f"Value: {args}")
@@ -77,7 +77,7 @@ show_args(1, 2, 3)
 
 You can mix regular parameters with `*args`. Regular parameters must come before `*args`:
 
-```python
+```python runnable
 def greet(greeting, *names):
     """Greet multiple people with the same greeting."""
     for name in names:
@@ -93,7 +93,7 @@ greet("Hello", "Alice", "Bob", "Charlie")
 
 You can also use `*` to unpack a sequence when calling a function:
 
-```python
+```python runnable
 def add(a, b, c):
     return a + b + c
 
@@ -118,7 +118,7 @@ The `**kwargs` syntax collects any number of keyword arguments into a dictionary
 
 ### Basic `**kwargs` example
 
-```python
+```python runnable
 def print_info(**kwargs):
     """Print all provided keyword arguments."""
     for key, value in kwargs.items():
@@ -132,7 +132,7 @@ print_info(name="Alice", age=30, city="New York")
 
 Inside the function, `kwargs` is a dictionary containing all the keyword arguments:
 
-```python
+```python runnable
 def show_kwargs(**kwargs):
     print(f"Type: {type(kwargs)}")
     print(f"Value: {kwargs}")
@@ -146,7 +146,7 @@ show_kwargs(a=1, b=2, c=3)
 
 You can mix regular parameters with `**kwargs`. Regular parameters and `*args` must come before `**kwargs`:
 
-```python
+```python runnable
 def create_profile(name, **details):
     """Create a user profile with a name and optional details."""
     profile = {"name": name}
@@ -162,7 +162,7 @@ print(user)
 
 You can use `**` to unpack a dictionary when calling a function:
 
-```python
+```python runnable
 def greet_person(name, age, city):
     return f"{name}, {age}, from {city}"
 
@@ -173,7 +173,7 @@ print(greet_person(**info))
 
 This is useful when you have a dictionary and want to pass its key-value pairs as keyword arguments:
 
-```python
+```python runnable
 def configure_app(host, port, debug):
     print(f"Host: {host}, Port: {port}, Debug: {debug}")
 
@@ -186,7 +186,7 @@ configure_app(**config)
 
 You can use both `*args` and `**kwargs` in the same function. The order must be: regular parameters, `*args`, then `**kwargs`:
 
-```python
+```python runnable
 def example_func(required, *args, **kwargs):
     print(f"Required: {required}")
     print(f"Args: {args}")
@@ -200,7 +200,7 @@ example_func("hello", 1, 2, 3, name="Alice", age=30)
 
 ### Practical example: Flexible logger
 
-```python
+```python runnable
 def log(message, *values, level="INFO", **metadata):
     """Log a message with optional values and metadata."""
     print(f"[{level}] {message}")
@@ -225,7 +225,7 @@ You'll learn about decorators in depth in the coming sections. This example show
 
 `*args` and `**kwargs` are essential for creating wrapper functions that need to pass arguments to another function:
 
-```python
+```python runnable
 def log_calls(func):
     """Decorator that logs function calls."""
     def wrapper(*args, **kwargs):
@@ -257,7 +257,7 @@ greet("Bob", greeting="Hi")
 
 When building APIs or functions that need to accept various optional parameters:
 
-```python
+```python runnable
 def create_user(username, email, *roles, **profile):
     """Create a user with required info, optional roles, and profile data."""
     user = {
@@ -290,7 +290,7 @@ This function takes all the provided information—required username and email, 
 
 Passing arguments from one function to another without knowing what they are:
 
-```python
+```python runnable
 def process_data(data, *args, **kwargs):
     """Process data and forward extra arguments to format_output."""
     processed = data.upper()
@@ -329,7 +329,7 @@ def correct(required, *args, keyword_only=None, **kwargs):
 
 Both `*args` and `**kwargs` can be empty:
 
-```python
+```python runnable
 def example(*args, **kwargs):
     print(f"Args: {args}")      # Empty tuple: ()
     print(f"Kwargs: {kwargs}")  # Empty dict: {}
@@ -341,7 +341,7 @@ example()  # Both are empty
 
 You can combine default parameters with `*args` and `**kwargs`:
 
-```python
+```python runnable
 def example(a, b=10, *args, c=20, **kwargs):
     print(f"a={a}, b={b}, args={args}, c={c}, kwargs={kwargs}")
 
@@ -355,7 +355,7 @@ example(1, 2, 3, 4, c=30, d=40)
 
 When calling a function with `*args` or `**kwargs`, remember to unpack:
 
-```python
+```python runnable
 def add(a, b, c):
     return a + b + c
 
@@ -364,14 +364,14 @@ numbers = [1, 2, 3]
 # add(numbers)  # TypeError
 
 # Correct - unpacks the list
-add(*numbers)  # 6
+print(add(*numbers))  # 6
 ```
 
 ### Keyword arguments in `*args`
 
 Keyword arguments that don't match parameter names go to `**kwargs`, not `*args`:
 
-```python
+```python runnable
 def example(*args, **kwargs):
     print(f"Args: {args}")
     print(f"Kwargs: {kwargs}")

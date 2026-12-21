@@ -327,6 +327,20 @@ When showing code that would error, keep it safe:
 // missingFunction(); // ReferenceError
 ```
 
+### Runnable Python examples
+
+Python code blocks can run in the reader's browser. Add `runnable` after the language to give a block a **▶ Run** button:
+
+````md
+```python runnable
+print("hello")
+```
+````
+
+Blocks without the flag are shown as plain code. Mark a block `runnable` when running it teaches something: it prints a result, raises the error being discussed, or defines something a later runnable block uses. Leave it off for syntax templates (`if <condition>:`), fragments that depend on names the page never defines, REPL transcripts (`>>>`), and code that needs the reader's own machine (the terminal, `pip`, `subprocess`, third-party packages).
+
+Runnable blocks on a page share variables, like cells in a notebook, so a block can use names defined in an earlier runnable block. Use `print()` to show results: a bare expression such as `greet("Ada")  # 'Hello, Ada'` runs but shows nothing.
+
 ## Comparisons and choices
 
 When there are multiple valid tools, teach the choice.

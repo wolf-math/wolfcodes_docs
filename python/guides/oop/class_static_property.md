@@ -26,7 +26,7 @@ The `@property` decorator lets you define methods that can be accessed like attr
 
 ### Basic property (read-only)
 
-```python
+```python runnable
 class Circle:
     def __init__(self, radius):
         self.radius = radius
@@ -52,7 +52,7 @@ Notice that you access `area` and `diameter` like attributes (no parentheses), e
 
 You can also create a setter to control how values are assigned:
 
-```python
+```python runnable
 class Temperature:
     def __init__(self, celsius):
         self._celsius = celsius  # private attribute
@@ -89,7 +89,7 @@ t.celsius = -300      # raises ValueError: Temperature below absolute zero!
 
 You can also define a deleter to control what happens when an attribute is deleted:
 
-```python
+```python runnable
 class Person:
     def __init__(self, name):
         self._name = name
@@ -130,7 +130,7 @@ A `@classmethod` receives the **class** as the first argument (conventionally na
 
 ### Basic classmethod
 
-```python
+```python runnable
 class Person:
     species = "Homo sapiens"  # class attribute
 
@@ -168,6 +168,8 @@ The key line is `return cls(name, age)`. Here, `cls` refers to the `Person` clas
 A common use of `@classmethod` is creating alternative ways to construct instances:
 
 ```python
+import math
+
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -186,7 +188,6 @@ class Point:
     @classmethod
     def from_polar(cls, radius, angle):
         """Create a Point from polar coordinates."""
-        import math
         x = radius * math.cos(angle)
         y = radius * math.sin(angle)
         return cls(x, y)
@@ -237,7 +238,7 @@ result3 = utils.add(10, 20)          # 30
 
 Even though static methods don't receive `self` or `cls`, they're often placed in classes because they're logically related:
 
-```python
+```python runnable
 class Date:
     def __init__(self, year, month, day):
         self.year = year
@@ -280,7 +281,7 @@ Use `@staticmethod` when you want to:
 
 Here's a class that uses all three decorators to show the differences:
 
-```python
+```python runnable
 class BankAccount:
     # Class attribute
     interest_rate = 0.05  # 5% annual interest

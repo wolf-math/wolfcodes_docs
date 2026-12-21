@@ -56,7 +56,7 @@ del x  # Remove name 'x', object still reachable via 'y'
 
 An object lives as long as it's **reachable**—meaning it can be accessed through at least one name or reference.
 
-```python
+```python runnable
 x = [1, 2, 3]
 y = x
 del x
@@ -80,7 +80,7 @@ We haven't discussed *how* Python cleans up unreachable objects yet. That's an i
 
 ### Name lifetime ≠ object lifetime
 
-```python
+```python runnable
 def create_list():
     my_list = [1, 2, 3]  # Local name 'my_list'
     return my_list       # Return the object
@@ -99,7 +99,7 @@ print(result)  # [1, 2, 3]
 
 Each function call creates its own objects:
 
-```python
+```python runnable
 def create_list():
     return [1, 2, 3]
 
@@ -113,7 +113,7 @@ print(a is b)  # False
 
 When you return an object from a function, you're passing a *reference* to it, not a copy:
 
-```python
+```python runnable
 def process_data(data):
     data.append(4)  # Modifies the original object
     return data
@@ -152,7 +152,7 @@ create_list()  # Object is created and immediately becomes unreachable
 
 The `del` statement removes a binding between a name and an object. It does not destroy the object:
 
-```python
+```python runnable
 x = [1, 2, 3]
 y = x
 del x  # Removes name 'x'
@@ -181,7 +181,7 @@ The difference: `x = None` creates a new binding to `None`, while `del x` remove
 
 `del` only affects names in the current scope:
 
-```python
+```python runnable
 x = [1, 2, 3]  # Global
 
 def func():

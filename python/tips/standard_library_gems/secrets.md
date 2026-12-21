@@ -19,7 +19,7 @@ Use `secrets` when generating tokens, passwords, or anything security-sensitive.
 
 This is the right kind of code for tokens:
 
-```python
+```python runnable
 import secrets
 
 token = secrets.token_urlsafe(16)

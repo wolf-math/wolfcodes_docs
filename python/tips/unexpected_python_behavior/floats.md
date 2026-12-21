@@ -17,7 +17,7 @@ Floating-point values are not stored with perfect decimal precision. That means 
 
 ## What is happening?
 
-```python
+```python runnable
 print(0.1 + 0.2 == 0.3)
 print(0.1 + 0.2)
 ```
@@ -46,7 +46,7 @@ The problem is often not the arithmetic itself. The problem is assuming exact eq
 
 ## Prefer `math.isclose()`
 
-```python
+```python runnable
 import math
 
 print(math.isclose(0.1 + 0.2, 0.3))

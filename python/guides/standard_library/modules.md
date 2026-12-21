@@ -14,7 +14,7 @@ source:
 
 A **module** is a file containing Python code that can be imported and used in other Python programs. Think of modules as reusable libraries of code that let you organize your code into separate files, reuse functionality across projects, and tap into Python's vast standard library and third-party packages.
 
-```python
+```python runnable
 import math
 
 result = math.sqrt(16)  # 4.0
@@ -39,7 +39,7 @@ The `import` statement loads a module and makes its contents available in your p
 
 ### Basic import
 
-```python
+```python runnable
 import math
 
 print(math.sqrt(25))    # 5.0
@@ -53,7 +53,7 @@ When you import a module, you access its contents using dot notation: `module_na
 
 You can give a module a shorter name using `as`:
 
-```python
+```python runnable
 import math as m
 
 print(m.sqrt(25))       # 5.0
@@ -72,7 +72,7 @@ now = dt.datetime.now()
 
 You can import specific functions, classes, or variables from a module:
 
-```python
+```python runnable
 from math import sqrt, pi
 
 print(sqrt(25))         # 5.0
@@ -91,7 +91,7 @@ now = datetime.now()  # No need for datetime.datetime
 
 You can import all items from a module using `*`:
 
-```python
+```python runnable
 from math import *
 
 print(sqrt(25))         # 5.0
@@ -106,7 +106,7 @@ print(pi)               # 3.141592653589793
 
 You can mix different import styles:
 
-```python
+```python runnable
 import math
 from datetime import datetime, timedelta
 import os as operating_system
@@ -226,7 +226,7 @@ print(goodbye("Bob"))              # Goodbye, Bob!
 
 When a module is first imported, Python executes all the code in the module file. This is useful for initialization:
 
-```python
+```python runnable
 # config.py
 DATABASE_URL = "postgresql://localhost/mydb"
 DEBUG = True
@@ -253,7 +253,7 @@ Every Python file has a special variable called `__name__` that tells you how th
 
 This pattern lets you write code that runs when the file is executed directly, but not when it's imported:
 
-```python
+```python runnable
 # calculator.py
 def add(a, b):
     return a + b
@@ -286,7 +286,7 @@ When you import a module, Python searches for it in several locations:
 
 You can see the search path:
 
-```python
+```python runnable
 import sys
 
 print(sys.path)

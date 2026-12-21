@@ -19,7 +19,7 @@ This is crucial: decorators run at **definition time**, not call time. The decor
 
 ### Definition time execution
 
-```python
+```python runnable
 def decorator(func):
     print(f"Decorator running for {func.__name__}")
     def wrapper():
@@ -90,7 +90,7 @@ Notice that "Decorator running for greet" prints immediately when the function i
 
 The wrapper function runs each time you call the decorated function:
 
-```python
+```python runnable
 def count_calls(func):
     call_count = 0
     def wrapper():
@@ -121,7 +121,7 @@ The decorator itself (`count_calls`) runs once at definition time, creating the 
 
 Understanding execution timing helps you avoid common mistakes:
 
-```python
+```python runnable
 # This won't work as expected
 def bad_decorator(func):
     # This runs at definition time, not call time
@@ -169,7 +169,7 @@ The `count` variable is created once at definition time and persists across all 
 
 You can apply multiple decorators to the same function. They stack from bottom to top:
 
-```python
+```python runnable
 from functools import wraps
 
 def bold(func):
@@ -204,7 +204,7 @@ greet = bold(italic(greet))
 
 The order of decorators affects the result:
 
-```python
+```python runnable
 @bold
 @italic
 def text1():
@@ -257,7 +257,7 @@ Decorators that accept arguments require an extra layer: a function that returns
 
 ### The three-layer structure
 
-```python
+```python runnable
 from functools import wraps
 
 def repeat(times):
@@ -316,7 +316,7 @@ The outer function handles the arguments and creates a closure that captures the
 
 ### Real-world example: Rate limiting
 
-```python
+```python runnable
 from functools import wraps
 import time
 
@@ -353,7 +353,7 @@ When you create a wrapper function, it replaces the original function. This can 
 
 ### The problem
 
-```python
+```python runnable
 def my_decorator(func):
     def wrapper(*args, **kwargs):
         return func(*args, **kwargs)
@@ -375,7 +375,7 @@ The wrapper function has its own name and metadata, not the original function's.
 
 `functools.wraps` copies the original function's metadata to the wrapper:
 
-```python
+```python runnable
 from functools import wraps
 
 def my_decorator(func):
@@ -448,7 +448,7 @@ With `wraps`, tracebacks and debugging tools show the correct function name, mak
 
 Decorators don't have to be functions. You can create decorators using classes:
 
-```python
+```python runnable
 from functools import wraps
 
 class CountCalls:
@@ -476,7 +476,7 @@ When you use `@CountCalls`, Python calls `CountCalls(greet)`, which creates an i
 
 You can also create class-based decorators that accept arguments:
 
-```python
+```python runnable
 from functools import wraps
 
 class Repeat:

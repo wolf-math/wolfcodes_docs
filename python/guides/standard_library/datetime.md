@@ -15,7 +15,7 @@ source:
 
 The `datetime` module provides classes for working with dates and times in Python. It's part of the standard library and gives you everything you need to create, manipulate, format, and calculate with dates and times.
 
-```python
+```python runnable
 from datetime import datetime, date, time
 
 now = datetime.now()
@@ -45,7 +45,7 @@ Understanding how computers store dates and times helps you work with the `datet
 
 Computers typically store dates and times as a number representing seconds (or milliseconds) since a fixed point in time called the **epoch**. The Unix epoch is January 1, 1970, 00:00:00 UTC.
 
-```python
+```python runnable
 import time
 from datetime import datetime
 
@@ -74,7 +74,7 @@ Storing dates as numbers since the epoch makes it easy to:
 
 Most databases store dates and times as epoch seconds or milliseconds. This is why you'll often need to convert between `datetime` objects and timestamps when working with databases:
 
-```python
+```python runnable
 from datetime import datetime
 
 # When saving to database: convert datetime to timestamp
@@ -101,7 +101,7 @@ The `datetime` module's `timestamp()` and `fromtimestamp()` methods make it easy
 
 Python's `datetime` objects store dates and times internally as separate components (year, month, day, hour, minute, second, microsecond), but they can easily convert to and from epoch time when needed:
 
-```python
+```python runnable
 from datetime import datetime
 
 # Create a datetime
@@ -132,7 +132,7 @@ The `datetime` module provides several classes:
 
 ### Current date and time
 
-```python
+```python runnable
 from datetime import datetime, date, time
 
 # Current date and time
@@ -150,7 +150,7 @@ print(current_time)  # 14:30:45.123456
 
 ### Creating specific dates and times
 
-```python
+```python runnable
 from datetime import datetime, date, time
 
 # Create a specific date
@@ -174,7 +174,7 @@ print(event)  # 2024-12-25 10:00:00
 
 ### Parsing strings
 
-```python
+```python runnable
 from datetime import datetime
 
 # Parse a string into a datetime object
@@ -192,7 +192,7 @@ dt3 = datetime.strptime("January 15, 2024", "%B %d, %Y")
 
 You can access individual components of datetime objects:
 
-```python
+```python runnable
 from datetime import datetime
 
 now = datetime.now()
@@ -214,7 +214,7 @@ print(now.isoweekday()) # 1 (Monday is 1, Sunday is 7)
 
 Convert datetime objects to strings using `strftime()`:
 
-```python
+```python runnable
 from datetime import datetime
 
 now = datetime.now()
@@ -274,7 +274,7 @@ future = now + timedelta(days=5, hours=3, minutes=30)
 
 ### Calculating differences
 
-```python
+```python runnable
 from datetime import datetime, timedelta
 
 date1 = datetime(2024, 1, 15)
@@ -289,7 +289,7 @@ print(difference.total_seconds())  # 432000.0
 
 ### Comparing dates
 
-```python
+```python runnable
 from datetime import datetime
 
 date1 = datetime(2024, 1, 15)
@@ -308,7 +308,7 @@ print(date1 != date2)  # True
 - **Naive**: No timezone information (most common)
 - **Aware**: Has timezone information
 
-```python
+```python runnable
 from datetime import datetime, timezone, timedelta
 
 # Naive datetime (no timezone)
@@ -327,7 +327,7 @@ print(dt_eastern)  # 2024-01-15 09:30:45.123456-05:00
 
 ### Converting between timezones
 
-```python
+```python runnable
 from datetime import datetime, timezone, timedelta
 
 # Create timezone objects
@@ -351,7 +351,7 @@ print(pacific_time)  # 2024-01-15 06:30:00-08:00
 
 ### Get start/end of day
 
-```python
+```python runnable
 from datetime import datetime, time
 
 now = datetime.now()
@@ -367,7 +367,7 @@ print(end_of_day)  # 2024-01-15 23:59:59.999999
 
 ### Calculate age
 
-```python
+```python runnable
 from datetime import date
 
 def calculate_age(birth_date):
@@ -384,7 +384,7 @@ print(calculate_age(birthday))  # 33 (example)
 
 ### Find next occurrence of a weekday
 
-```python
+```python runnable
 from datetime import datetime, timedelta
 
 def next_weekday(start_date, weekday):
@@ -401,7 +401,7 @@ print(next_monday)
 
 ### Format relative time
 
-```python
+```python runnable
 from datetime import datetime, timedelta
 
 def time_ago(dt):
@@ -440,7 +440,7 @@ print(time_ago(past_time))  # 2 hours ago
 6. **Prefer `timedelta` for date arithmetic**: It handles all the complexities of months, years, and leap years correctly.
 7. **Validate user input**: When parsing date strings from users, always use try/except to handle invalid formats gracefully.
 
-```python
+```python runnable
 from datetime import datetime
 
 def safe_parse_date(date_string):

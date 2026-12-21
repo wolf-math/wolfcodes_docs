@@ -15,10 +15,12 @@ source:
 
 **Variables** are names that refer to values. They let you store data and give it meaningful labels, making your code readable and maintainable. Python doesn't use type declarations; a name is bound to an object at runtime and can later be rebound to another.
 
-```python
+```python runnable
 message = "hello"   # name -> string object
 count = 3           # name -> int object
 pi = 3.14159        # name -> float object
+
+print(message, count, pi)
 ```
 
 ## Why this matters
@@ -41,29 +43,32 @@ max_items = 10
 
 `=` binds a name to a value. Reassigning changes the binding, not the original object.
 
-```python
+```python runnable
 x = 1
 x = x + 2   # x now refers to 3
+print(x)
 ```
 
 Multiple assignment is supported:
 
-```python
+```python runnable
 a, b = 1, 2
 a, b = b, a      # swap
+print(a, b)      # 2 1
 ```
 
 Underscore is often used as a throwaway name:
 
-```python
+```python runnable
 first, _, third = [10, 20, 30]
+print(first, third)   # 10 30
 ```
 
 ## Immutability vs mutability
 
 Rebinding works the same for all objects, but mutating an object changes it in place.
 
-```python
+```python runnable
 nums = [1, 2, 3]
 alias = nums
 alias.append(4)
@@ -72,9 +77,10 @@ print(nums)   # [1, 2, 3, 4] (same list, two names)
 
 For immutable objects, you can only rebind:
 
-```python
+```python runnable
 name = "hi"
 name = name + " there"   # creates a new string; old one unchanged
+print(name)
 ```
 
 ## Identity vs equality
@@ -82,13 +88,13 @@ name = name + " there"   # creates a new string; old one unchanged
 - `==` checks if values are equal.
 - `is` checks if two names refer to the same object.
 
-```python
+```python runnable
 a = [1, 2, 3]
 b = [1, 2, 3]
 c = a
-a == b    # True  (same contents)
-a is b    # False (different lists)
-a is c    # True  (same list)
+print(a == b)    # True  (same contents)
+print(a is b)    # False (different lists)
+print(a is c)    # True  (same list)
 ```
 
 <!-- ## Shadowing and scope (brief)

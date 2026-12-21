@@ -19,7 +19,7 @@ Changing a list or dictionary while iterating over it can produce skipped items,
 
 Here is a common list bug:
 
-```python
+```python runnable
 items = [1, 2, 3, 4]
 
 for item in items:
@@ -35,7 +35,7 @@ print(items)
 [1, 3]
 ```
 
-That result happens to look correct here, but the pattern is still unsafe because the list is being modified while the loop is walking through it.
+That result happens to look correct here, but the pattern is still unsafe because the list is being modified while the loop is walking through it. Try changing `items` to `[2, 4, 6, 8]` and run it again: some even numbers survive.
 
 A similar pattern with dictionaries can raise an error immediately.
 
@@ -52,19 +52,21 @@ Mutation changes the structure the iterator is relying on. That can lead to:
 
 Build a new collection:
 
-```python
+```python runnable
 items = [1, 2, 3, 4]
 filtered = [item for item in items if item % 2 != 0]
+print(filtered)
 ```
 
 Or iterate over a copy when mutation is truly intended:
 
-```python
+```python runnable
 items = [1, 2, 3, 4]
 
 for item in items[:]:
     if item % 2 == 0:
         items.remove(item)
+print(items)
 ```
 
 Both options make the behavior much easier to reason about.

@@ -19,7 +19,7 @@ source:
 
 Wildcard imports seem convenient at first:
 
-```python
+```python runnable
 from math import *
 
 print(sqrt(16))
@@ -42,7 +42,7 @@ This is mostly a readability and maintenance problem, which is exactly why it ca
 
 ## Prefer explicit imports
 
-```python
+```python runnable
 import math
 
 print(math.sqrt(16))
@@ -50,7 +50,7 @@ print(math.sqrt(16))
 
 Or import the specific names you need:
 
-```python
+```python runnable
 from math import sqrt
 
 print(sqrt(16))

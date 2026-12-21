@@ -75,6 +75,10 @@ RSA relies on properties of modular exponentiation and Euler’s theorem, where 
 
 ## Let's get coding: helper functions
 
+:::tip Run it yourself
+Press **▶ Run** under a code block to run it in your browser. Run the blocks in order: they share variables, like cells in a notebook. `input()` opens a small dialog box.
+:::
+
 :::warning
 These examples are for educational purposes only. Real-world RSA implementations rely on hardened cryptographic libraries and much larger parameters.
 :::
@@ -88,7 +92,7 @@ By implementing RSA step by step, we can see:
 
 
 
-```python
+```python runnable
 # finds factors and determines if prime.
 
 def factors(number):
@@ -168,7 +172,7 @@ This means `d` is the number that satisfies the equation
 $d × e ≡ 1 \ \bmod ϕ(n)$.
 
 
-```python
+```python runnable
 # calulate phi (φ) - the totient
 
 def calculate_phi(p, q):
@@ -226,7 +230,7 @@ def calculate_d(phi_n, e):
 
 ## Watch RSA in action
 
-```python
+```python runnable
 # alice selects 2 prime numbers of similar size to compute `n`
 
 while True:
@@ -284,7 +288,7 @@ print(f"Alice's private decryption key is {d}")
 Alice sends to Bob her values for `n` and `e`. This is like sending an open lock that Bob will use to lock up his message. He does this by calculating $m^{e} mod(n)$. Where `m` is the numerical value of his message.
 
 
-```python
+```python runnable
 # Bob's message to Alice
 message = input('Type a message to send: ')
 
@@ -303,7 +307,7 @@ print(f'Encoded and encrypted message is:\n {encrypted_message}')
 
 Since `d` is the multiplicative inverse of `e` in respect to `φ(n)`, decrypting the message is straightforward. Each letter is decrypted with the function $i^{d} \bmod (n)$, where `i` is the encrypted numerical value of the letter, `d` is our private key, and `n` is the product of our two primes.
 
-```python
+```python runnable
 # Alice decrypts the message using `d`
 
 decrypted_message = decrypt(encrypted_message, d, n)

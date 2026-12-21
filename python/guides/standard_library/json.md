@@ -30,6 +30,10 @@ JSON maps naturally to Python types:
 
 Python’s built-in [`json`](https://docs.python.org/3/library/json.html) module handles converting between JSON and Python objects.
 
+:::tip Running these examples in your browser
+The browser already has a few sample files ready: `example.txt`, `notes.txt`, `data.txt`, `config.json`, `users.json`, `broken.json` and `image.png`. Files you create are kept in memory and disappear when you reload the page. On your own computer, the files live in whatever folder you run Python from.
+:::
+
 ## Why this matters
 
 JSON shows up everywhere:
@@ -75,7 +79,7 @@ Suppose `config.json` contains:
 
 Read it into Python:
 
-```python
+```python runnable
 import json
 
 with open("config.json", "r", encoding="utf-8") as f:
@@ -99,7 +103,7 @@ Behind the scenes:
 ]
 ```
 
-```python
+```python runnable
 import json
 
 with open("users.json", "r", encoding="utf-8") as f:
@@ -183,7 +187,7 @@ with open("user.json", "w", encoding="utf-8") as f:
 
 Sometimes your JSON isn’t in a file (e.g., an HTTP response body). You can still use the same module:
 
-```python
+```python runnable
 import json
 
 json_text = '{"active": true, "roles": ["admin", "editor"]}'
@@ -211,7 +215,7 @@ data = json.loads(text)
 
 If the file is not valid JSON, `json.load` will raise `json.JSONDecodeError`:
 
-```python
+```python runnable
 import json
 
 try:
@@ -225,7 +229,7 @@ except json.JSONDecodeError as e:
 
 Combine with `FileNotFoundError` handling from the basics guide:
 
-```python
+```python runnable
 import json
 
 try:
@@ -240,18 +244,18 @@ except FileNotFoundError:
 
 JSON only supports basic types. If you try to dump a custom object, you’ll get a `TypeError`:
 
-```python
+```python runnable
 import json
 from datetime import datetime
 
 data = {"time": datetime.now()}
 
-json.dumps(data)  # TypeError: Object of type datetime is not JSON serializable
+print(json.dumps(data))  # TypeError: Object of type datetime is not JSON serializable
 ```
 
 Use the `default` parameter to convert unsupported objects:
 
-```python
+```python runnable
 import json
 from datetime import datetime
 
@@ -274,7 +278,7 @@ The `default` function is called for any object that `json.dumps()` can't serial
 
 To read the data back and convert the ISO string back to a `datetime` object:
 
-```python
+```python runnable
 # Load the JSON
 loaded_data = json.loads(json_text)
 print(loaded_data)  # {'time': '2024-01-15T14:30:45.123456'}
@@ -287,7 +291,7 @@ print(type(loaded_data['time']))  # <class 'datetime.datetime'>
 
 You can also create a helper function to automatically convert datetime strings when loading:
 
-```python
+```python runnable
 def load_with_datetime(json_str):
     """Load JSON and convert ISO datetime strings back to datetime objects."""
     data = json.loads(json_str)

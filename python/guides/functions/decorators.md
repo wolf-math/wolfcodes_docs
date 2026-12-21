@@ -53,7 +53,7 @@ Understanding decorators is essential for reading and writing modern Python.
 
 Let’s start with a minimal decorator that prints before and after a function call.
 
-```python
+```python runnable
 def debug(func):
     """Print the function name and arguments each time it's called."""
 
@@ -68,7 +68,7 @@ def debug(func):
 
 Use it with `@debug`:
 
-```python
+```python runnable
 @debug
 def add(a, b):
     return a + b
@@ -88,7 +88,7 @@ Here:
 
 Real-world decorators should work with **any** function signature. That’s why decorators almost always use `*args` and `**kwargs`.
 
-```python
+```python runnable
 def log_calls(func):
     def wrapper(*args, **kwargs):
         print(f"→ {func.__name__} called")
@@ -100,7 +100,7 @@ def log_calls(func):
 
 This decorator can wrap functions with any parameters:
 
-```python
+```python runnable
 @log_calls
 def greet(name, punctuation="!"):
     print(f"Hello, {name}{punctuation}")
@@ -113,7 +113,7 @@ greet("Bob", punctuation="!!!")
 
 By default, the wrapper function hides the original function’s name and docstring:
 
-```python
+```python runnable
 @debug
 def multiply(a, b):
     """Multiply two numbers."""
@@ -125,7 +125,7 @@ print(multiply.__doc__)   # None
 
 Use [`functools.wraps`](https://docs.python.org/3/library/functools.html#functools.wraps) to copy metadata from the original function to the wrapper:
 
-```python
+```python runnable
 import functools
 
 def debug(func):
@@ -140,7 +140,7 @@ def debug(func):
 
 Now:
 
-```python
+```python runnable
 @debug
 def multiply(a, b):
     """Multiply two numbers."""
@@ -162,7 +162,7 @@ Pattern:
 2. Decorator: takes the function and returns a wrapper.
 3. Wrapper: wraps the function call.
 
-```python
+```python runnable
 import functools
 
 def repeat(times):
@@ -182,7 +182,7 @@ def repeat(times):
 
 Usage:
 
-```python
+```python runnable
 @repeat(3)
 def say(message):
     print(message)

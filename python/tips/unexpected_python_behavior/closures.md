@@ -19,7 +19,7 @@ Closures in Python capture variables, not their values at the moment the inner f
 
 This pattern looks like it should work:
 
-```python
+```python runnable
 functions = []
 
 for i in range(3):
@@ -48,7 +48,7 @@ This is called late binding.
 
 One common fix is to bind the current value as a default argument:
 
-```python
+```python runnable
 functions = []
 
 for i in range(3):

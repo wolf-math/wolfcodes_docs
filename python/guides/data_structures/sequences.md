@@ -49,40 +49,40 @@ While each sequence type has unique features, they all support these core operat
 
 You can access individual items by their position using square brackets `[]`. Indexes start at 0:
 
-```python
+```python runnable
 text = "Python"
 numbers = [1, 2, 3, 4]
 
-text[0]      # 'P' (first item)
-numbers[1]   # 2 (second item)
+print(text[0])      # 'P' (first item)
+print(numbers[1])   # 2 (second item)
 ```
 
 You can also use negative indexes to count from the end:
 
-```python
-text[-1]     # 'n' (last item)
-numbers[-2]  # 3 (second to last)
+```python runnable
+print(text[-1])     # 'n' (last item)
+print(numbers[-2])  # 3 (second to last)
 ```
 
 ### Slicing
 
 You can slice the sequence to extract portions using `[start:end]`:
 
-```python
+```python runnable
 text = "Python"
-text[0:3]    # 'Pyt' (items from index 0 to 3, not including 3)
-text[:3]     # 'Pyt' (from start to index 3)
-text[3:]     # 'hon' (from index 3 to end)
+print(text[0:3])    # 'Pyt' (items from index 0 to 3, not including 3)
+print(text[:3])     # 'Pyt' (from start to index 3)
+print(text[3:])     # 'hon' (from index 3 to end)
 ```
 
 ### Length and membership
 
 You can check how many items are in a sequence using [`len()`](../../language_reference/built-in#len) and whether an item exists using `in`:
 
-```python
-len("hello")        # 5 (there are 5 characters)
-3 in [1, 2, 3, 4]   # True (3 is one of the items in the list)
-'a' in "Python"     # False ('a' does not appear anywhere in the string)
+```python runnable
+print(len("hello"))        # 5 (there are 5 characters)
+print(3 in [1, 2, 3, 4])   # True (3 is one of the items in the list)
+print('a' in "Python")     # False ('a' does not appear anywhere in the string)
 ```
 
 The `in` operator checks for the presence of a single element (like a number or a character), not a slice or pattern. It returns `True` only if that exact element is found in the sequence.
@@ -91,7 +91,7 @@ The `in` operator checks for the presence of a single element (like a number or 
 
 You can loop through sequences to process each item. You'll learn about [for loops](/python/guides/control_flow/for_loops) in detail later, but here's a quick preview:
 
-```python
+```python runnable
 for char in "abc":
     print(char)
 ```

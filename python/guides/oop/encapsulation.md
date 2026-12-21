@@ -47,7 +47,7 @@ Python uses **naming conventions** instead of strict access modifiers:
 
 ### Example: simple encapsulation with `_` prefix
 
-```python
+```python runnable
 class Temperature:
     def __init__(self, celsius):
         self._celsius = celsius   # internal storage
@@ -58,7 +58,7 @@ class Temperature:
 
 From the outside:
 
-```python
+```python runnable
 t = Temperature(20)
 print(t.to_fahrenheit())  # 68.0
 # You *could* access t._celsius, but the underscore says "internal"
@@ -70,7 +70,7 @@ Other programmers will treat `_celsius` as an implementation detail, not part of
 
 [`@property`](https://docs.python.org/3/library/functions.html#property) lets you expose an attribute‑like interface **with method‑like control**.
 
-```python
+```python runnable
 class Temperature:
     def __init__(self, celsius):
         self._celsius = celsius
@@ -93,7 +93,7 @@ class Temperature:
 
 Usage:
 
-```python
+```python runnable
 # Create a temperature
 t = Temperature(25)
 print(t.celsius)      # 25  (getter)
@@ -121,7 +121,7 @@ From the outside, `celsius` and `fahrenheit` look like **normal attributes**, bu
 
 Encapsulation lets you change *how* something is stored or computed while keeping the same public interface.
 
-```python
+```python runnable
 class User:
     def __init__(self, username, password_plaintext):
         self.username = username
@@ -138,10 +138,10 @@ class User:
 
 From the outside:
 
-```python
+```python runnable
 u = User("alice", "secret123")
-u.check_password("guess")      # False
-u.check_password("secret123")  # True
+print(u.check_password("guess"))      # False
+print(u.check_password("secret123"))  # True
 ```
 
 Code using `User` doesn’t know or care how passwords are hashed. You can change `_hash_password` later without breaking callers, as long as the **public methods** (`check_password`, etc.) behave the same.
@@ -184,7 +184,7 @@ Other code can read `balance`, but it can’t easily violate the invariant by se
 
 Attributes starting with **two leading underscores** (and not ending with two) are *name‑mangled* to include the class name. This reduces accidental override/collision in subclasses.
 
-```python
+```python runnable
 class Base:
     def __init__(self):
         self.__secret = 42   # name-mangled to _Base__secret
@@ -197,7 +197,7 @@ class Child(Base):
 
 Here, `Base` and `Child` each get their own `__secret` attribute internally:
 
-```python
+```python runnable
 b = Base()
 c = Child()
 
@@ -211,7 +211,7 @@ Name mangling is mainly useful when you're building classes meant to be subclass
 
 The `__slots__` attribute lets you explicitly define which attributes an instance can have, preventing the creation of any other attributes. This provides both encapsulation (controlling what attributes exist) and memory optimization.
 
-```python
+```python runnable
 class Point:
     __slots__ = ['x', 'y']  # Only these attributes are allowed
 

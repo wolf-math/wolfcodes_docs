@@ -16,7 +16,7 @@ source:
 
 The core idea: **different objects can respond to the same method call in their own way.**
 
-```python
+```python runnable
 class Dog:
     def speak(self):
         return "Woof!"
@@ -32,7 +32,7 @@ class Duck:
 
 Even though `Dog`, `Cat`, and `Duck` are different classes, they all have a `speak()` method. You can write code that works with any of them:
 
-```python
+```python runnable
 animals = [Dog(), Cat(), Duck()]
 
 for animal in animals:
@@ -60,7 +60,7 @@ The most common way to achieve polymorphism is through **inheritance**. A base c
 
 ### Basic example
 
-```python
+```python runnable
 class Shape:
     def area(self):
         raise NotImplementedError("Subclass must implement area()")
@@ -83,7 +83,7 @@ class Circle(Shape):
 
 Usage:
 
-```python
+```python runnable
 shapes = [
     Rectangle(5, 10),
     Circle(3),
@@ -100,7 +100,7 @@ All shapes have an `area()` method, so you can call it on any shape without chec
 
 You can combine polymorphism with shared base class behavior:
 
-```python
+```python runnable
 class Animal:
     def __init__(self, name):
         self.name = name
@@ -122,7 +122,7 @@ class Cat(Animal):
 
 Usage:
 
-```python
+```python runnable
 pets = [Dog("Fido"), Cat("Whiskers")]
 
 for pet in pets:
@@ -137,7 +137,7 @@ Here, `introduce()` is defined once in the base class but uses the polymorphic `
 
 Python doesn't require inheritance for polymorphism. If an object has the methods you need, it works. This is called **"duck typing."**
 
-```python
+```python runnable
 class Car:
     def drive(self):
         return "Vroom vroom!"
@@ -153,7 +153,7 @@ class Horse:
 
 Even though `Car`, `Bicycle`, and `Horse` don't share a common base class, you can use them polymorphically:
 
-```python
+```python runnable
 vehicles = [Car(), Bicycle(), Horse()]
 
 for vehicle in vehicles:
@@ -169,7 +169,7 @@ Python doesn't care about the type, it only cares that each object has a `drive(
 
 Python's standard library uses duck typing extensively. Many functions work with "file-like objects" (objects with `read()`, `write()`, etc.):
 
-```python
+```python runnable
 def process_file(file_obj):
     content = file_obj.read()
     return content.upper()
@@ -198,7 +198,7 @@ All three objects work with `process_file()` because they all implement `read()`
 
 Python's [dunder methods](./dunder_methods) let you define how operators work with your classes, enabling polymorphism for operators like `+`, `==`, `len()`, etc.
 
-```python
+```python runnable
 class Vector:
     def __init__(self, x, y):
         self.x = x
@@ -213,7 +213,7 @@ class Vector:
 
 **Usage:**
 
-```python
+```python runnable
 v1 = Vector(1, 2)
 v2 = Vector(3, 4)
 v3 = v1 + v2  # Uses __add__
@@ -226,21 +226,21 @@ The `+` operator works with `Vector` objects just like it works with numbers or 
 
 Python's built-in functions use polymorphism extensively:
 
-```python
+```python runnable
 # len() works with many types
-len([1, 2, 3])        # 3 (list)
-len("hello")          # 5 (string)
-len({"a": 1, "b": 2}) # 2 (dict)
+print(len([1, 2, 3]))        # 3 (list)
+print(len("hello"))          # 5 (string)
+print(len({"a": 1, "b": 2})) # 2 (dict)
 
 # + works with many types
-"hello" + "world"     # "helloworld" (strings)
-[1, 2] + [3, 4]       # [1, 2, 3, 4] (lists)
-10 + 20               # 30 (numbers)
+print("hello" + "world")     # "helloworld" (strings)
+print([1, 2] + [3, 4])       # [1, 2, 3, 4] (lists)
+print(10 + 20)               # 30 (numbers)
 
 # str() works with any type
-str(42)               # "42"
-str([1, 2, 3])        # "[1, 2, 3]"
-str(Dog("Fido"))      # depends on __str__ or __repr__
+print(str(42))               # "42"
+print(str([1, 2, 3]))        # "[1, 2, 3]"
+print(str(Dog("Fido")))      # depends on __str__ or __repr__
 ```
 
 Each type implements `__len__()`, `__add__()`, or `__str__()` differently, but you use them the same way.

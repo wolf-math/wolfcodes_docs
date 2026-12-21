@@ -38,7 +38,7 @@ The *condition* is any expression that evaluates to `True` or `False` (or a trut
 
 The simplest conditional runs code only when a condition is truthy:
 
-```python
+```python runnable
 age = 18
 
 if age >= 18:
@@ -49,7 +49,7 @@ This checks if `age` is greater than or equal to 18. If it is, Python prints the
 
 If the condition is falsy, nothing happens—Python skips the indented block entirely:
 
-```python
+```python runnable
 age = 15
 
 if age >= 18:
@@ -62,7 +62,7 @@ print("This always prints")  # This runs regardless of the if statement
 
 Add `else` to provide an alternative when the condition is falsy:
 
-```python
+```python runnable
 age = 15
 
 if age >= 18:
@@ -75,7 +75,7 @@ else:
 
 Use `elif` (short for "else if") to check multiple conditions in order:
 
-```python
+```python runnable
 score = 85
 
 if score >= 90:
@@ -113,7 +113,7 @@ These values are **falsy** (treated as `False`):
 
 Everything else is **truthy** (treated as `True`).
 
-```python
+```python runnable
 name = "Alice"
 
 if name:  # Non-empty string is truthy, so this runs
@@ -142,7 +142,7 @@ Use comparison operators to build conditions that compare values:
 | `>=` | Greater than or equal to | `5 >= 5` | `True` |
 | `<=` | Less than or equal to | `5 <= 5` | `True` |
 
-```python
+```python runnable
 x = 5
 
 if x == 5:   # Is x equal to 5? Yes!
@@ -161,7 +161,7 @@ These operators return `True` or `False`, which makes them perfect for use in `i
 
 Combine conditions with `and`, `or`, and `not`:
 
-```python
+```python runnable
 age = 25
 has_license = True
 
@@ -176,7 +176,7 @@ if age < 18 or not has_license:
 
 Both conditions must be truthy for the whole expression to be truthy:
 
-```python
+```python runnable
 x = 5
 
 if x > 0 and x < 10:
@@ -189,7 +189,7 @@ This only prints if **both** `x > 0` is true **and** `x < 10` is true. If either
 
 At least one condition must be truthy for the whole expression to be truthy:
 
-```python
+```python runnable
 day = "Saturday"
 
 if day == "Saturday" or day == "Sunday":
@@ -202,7 +202,7 @@ This prints if the day is Saturday **or** Sunday (or both, though a day can't be
 
 Inverts the truthiness. `True` converts to `False` and `False` to `True`:
 
-```python
+```python runnable
 is_raining = False
 
 if not is_raining:
@@ -215,7 +215,7 @@ Since `is_raining` is `False`, `not is_raining` is `True`, so the message prints
 
 You can put `if` statements inside other `if` blocks. This is called "nesting":
 
-```python
+```python runnable
 age = 25
 has_license = True
 
@@ -238,7 +238,7 @@ Notice the double indentation—the inner `if` statement is indented twice becau
 
 :::tip
 You can often simplify nested conditionals using `and`:
-```python
+```python runnable
 if age >= 18 and has_license:
     print("You can drive")
 elif age >= 18:
@@ -253,7 +253,7 @@ This is usually easier to read than nesting!
 
 Python supports a compact one-line way to assign a value based on a condition. This is called a "ternary operator" or "conditional expression":
 
-```python
+```python runnable
 age = 20
 status = "adult" if age >= 18 else "minor"
 print(status)  # "adult"
@@ -280,7 +280,7 @@ This is a more advanced feature. If you find it confusing, stick with the regula
 
 You can check if a value is in a collection using the `in` operator:
 
-```python
+```python runnable
 color = "red"
 
 if color in ["red", "green", "blue"]:
@@ -293,7 +293,7 @@ This checks if `color` is one of the values in the list. You'll learn more about
 
 You can check what type a value is using `isinstance()`:
 
-```python
+```python runnable
 value = 42
 
 if isinstance(value, int):
@@ -308,7 +308,7 @@ elif isinstance(value, str):
 
 Sometimes you want to check more than one thing at a time and handle different combinations of conditions.
 
-```python
+```python runnable
 temperature = 75
 is_sunny = True
 
@@ -327,7 +327,7 @@ else:
 Here are some tips for writing clear, readable conditionals:
 
 1. **Keep conditions simple**: If a condition is complex, store it in a variable with a clear name:
-   ```python
+   ```python runnable
    # Good: Clear and readable
    is_valid = age >= 18 and has_license
    
@@ -336,7 +336,7 @@ Here are some tips for writing clear, readable conditionals:
    ```
 
 2. **Use `elif` for mutually exclusive conditions**: If only one condition should be true, use `elif` instead of multiple `if` statements:
-   ```python
+   ```python runnable
    # Good: Only one will run
    if score >= 90:
        print("A")
@@ -364,8 +364,9 @@ Here are some tips for writing clear, readable conditionals:
    ```
 
 4. **Use truthiness when it makes sense**: `if name:` is cleaner than `if name != ""`, but use explicit comparisons when the distinction matters (like checking for `None` specifically):
-   ```python
-    name = "Wolf"
+   ```python runnable
+   name = "Wolf"
+   user = None
 
    # Good: uses truthiness
    if name:

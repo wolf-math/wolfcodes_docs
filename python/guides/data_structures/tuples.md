@@ -45,7 +45,7 @@ numbers = (1, 2, 3, 4, 5)
 
 For simple tuples, you can omit the parentheses:
 
-```python
+```python runnable
 # These are equivalent
 point1 = (3, 4)
 point2 = 3, 4
@@ -57,7 +57,7 @@ print(point1 == point2)  # True
 
 A single-element tuple requires a trailing comma:
 
-```python
+```python runnable
 # This is NOT a tuple (it's just an integer with parentheses)
 not_a_tuple = (42)
 print(type(not_a_tuple))  # <class 'int'>
@@ -96,40 +96,40 @@ chars = tuple("hello")      # ('h', 'e', 'l', 'l', 'o')
 
 Access individual items using their index (position), just like [lists](./lists):
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange')
 
-fruits[0]   # 'apple' (first item)
-fruits[1]   # 'banana' (second item)
-fruits[2]   # 'orange' (third item)
+print(fruits[0])   # 'apple' (first item)
+print(fruits[1])   # 'banana' (second item)
+print(fruits[2])   # 'orange' (third item)
 ```
 
 ### Negative indexing
 
 Use negative numbers to count from the end:
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange')
 
-fruits[-1]  # 'orange' (last item)
-fruits[-2]  # 'banana' (second to last)
-fruits[-3]  # 'apple' (third from last)
+print(fruits[-1])  # 'orange' (last item)
+print(fruits[-2])  # 'banana' (second to last)
+print(fruits[-3])  # 'apple' (third from last)
 ```
 
 ### Index errors
 
 Trying to access an index that doesn't exist raises an `IndexError`:
 
-```python
+```python runnable
 fruits = ('apple', 'banana')
-fruits[5]  # IndexError: tuple index out of range
+print(fruits[5])  # IndexError: tuple index out of range
 ```
 
 ## Immutability
 
 Tuples are **immutable**, meaning you cannot change them after creation:
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange')
 
 fruits[0] = 'grape'  # TypeError: 'tuple' object does not support item assignment
@@ -155,13 +155,13 @@ fruits = ('grape', 'banana', 'orange')
 
 You can slice tuples, just like lists:
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange', 'grape')
 
-fruits[0:2]   # ('apple', 'banana')
-fruits[:2]    # ('apple', 'banana') (from start)
-fruits[2:]    # ('orange', 'grape') (to end)
-fruits[::2]   # ('apple', 'orange') (every 2nd item)
+print(fruits[0:2])   # ('apple', 'banana')
+print(fruits[:2])    # ('apple', 'banana') (from start)
+print(fruits[2:])    # ('orange', 'grape') (to end)
+print(fruits[::2])   # ('apple', 'orange') (every 2nd item)
 ```
 
 Slicing the tuple creates a new tuple. It doesn't modify the original.
@@ -172,7 +172,7 @@ Slicing the tuple creates a new tuple. It doesn't modify the original.
 
 Get the number of items with [`len()`](../../language_reference/built-in#len):
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange')
 print(len(fruits))  # 3
 ```
@@ -181,19 +181,19 @@ print(len(fruits))  # 3
 
 Check if an item exists with `in`:
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange')
 
-'apple' in fruits   # True
-'grape' in fruits   # False
-'apple' not in fruits  # False
+print('apple' in fruits)   # True
+print('grape' in fruits)   # False
+print('apple' not in fruits)  # False
 ```
 
 ### Concatenation
 
 Combine tuples with `+`:
 
-```python
+```python runnable
 tuple1 = (1, 2, 3)
 tuple2 = (4, 5, 6)
 combined = tuple1 + tuple2
@@ -204,7 +204,7 @@ print(combined)  # (1, 2, 3, 4, 5, 6)
 
 Repeat a tuple with `*`:
 
-```python
+```python runnable
 numbers = (1, 2)
 repeated = numbers * 3
 print(repeated)  # (1, 2, 1, 2, 1, 2)
@@ -214,7 +214,7 @@ print(repeated)  # (1, 2, 1, 2, 1, 2)
 
 Loop through items with [`for`](/python/guides/control_flow/for_loops) loops:
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange')
 
 for fruit in fruits:
@@ -227,7 +227,7 @@ for fruit in fruits:
 
 Creating a tuple by putting values together is called **packing**:
 
-```python
+```python runnable
 # Packing: creating a tuple
 point = 3, 4  # Packs 3 and 4 into a tuple
 print(point)  # (3, 4)
@@ -237,7 +237,7 @@ print(point)  # (3, 4)
 
 Extracting values from a tuple into variables is called **unpacking**:
 
-```python
+```python runnable
 point = (3, 4)
 
 # Unpacking: extracting values
@@ -250,7 +250,7 @@ print(y)  # 4
 
 Use `*` to capture multiple items:
 
-```python
+```python runnable
 numbers = (1, 2, 3, 4, 5)
 
 first, *rest = numbers
@@ -267,7 +267,7 @@ print(last)    # 5
 
 Tuple unpacking is often used for multiple assignment:
 
-```python
+```python runnable
 # Swapping variables (no temporary variable needed!)
 a = 5
 b = 10
@@ -283,7 +283,7 @@ print(b)  # 5
 
 Count how many times an item appears:
 
-```python
+```python runnable
 numbers = (1, 2, 2, 3, 2, 4)
 print(numbers.count(2))  # 3
 print(numbers.count(5))  # 0
@@ -293,13 +293,13 @@ print(numbers.count(5))  # 0
 
 Find the index of the first occurrence of a value:
 
-```python
+```python runnable
 fruits = ('apple', 'banana', 'orange', 'banana')
 
 print(fruits.index('banana'))  # 1
 print(fruits.index('orange'))  # 2
 
-fruits.index('grape')  # ValueError: tuple.index(x): x not in tuple
+print(fruits.index('grape'))  # ValueError: tuple.index(x): x not in tuple
 ```
 
 ## Common use cases
@@ -312,7 +312,7 @@ You'll learn about functions in detail later, but here's a preview of how tuples
 
 Tuples are perfect for returning multiple values:
 
-```python
+```python runnable
 def get_name_and_age():
     return ("Alice", 30)
 
@@ -324,7 +324,7 @@ print(f"{name} is {age} years old")
 
 Represent fixed pairs of values:
 
-```python
+```python runnable
 point = (3, 4)
 coordinates = (10, 20)
 
@@ -336,7 +336,7 @@ print(f"Point at ({x}, {y})")
 
 Tuples can be used as [dictionary](./dictionaries) keys (unlike lists, which are mutable):
 
-```python
+```python runnable
 # Tuples as keys (works because they're immutable)
 locations = {
     (0, 0): "Origin",
@@ -428,7 +428,7 @@ locations = {(0, 0): "start", (1, 1): "end"}
 
 ### Tuple to list
 
-```python
+```python runnable
 t = (1, 2, 3)
 l = list(t)
 print(l)  # [1, 2, 3]
@@ -436,7 +436,7 @@ print(l)  # [1, 2, 3]
 
 ### List to tuple
 
-```python
+```python runnable
 l = [1, 2, 3]
 t = tuple(l)
 print(t)  # (1, 2, 3)
@@ -446,7 +446,7 @@ print(t)  # (1, 2, 3)
 
 Tuples can contain other tuples (or lists):
 
-```python
+```python runnable
 matrix = (
     (1, 2, 3),
     (4, 5, 6),

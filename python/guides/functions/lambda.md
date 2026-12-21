@@ -14,7 +14,7 @@ source:
 
 **Lambda functions** (also called anonymous functions) are small, unnamed functions that can be defined in a single line. They're created using the `lambda` keyword and are perfect for simple operations that don't need a full function definition. Unlike regular functions defined with `def`, lambda functions don't have a name and are typically used for short, one-off operations.
 
-```python
+```python runnable
 # Regular function
 def add(x, y):
     return x + y
@@ -43,7 +43,7 @@ lambda arguments: expression
 
 ### Simple lambda examples
 
-```python
+```python runnable
 # Lambda with no arguments
 greet = lambda: "Hello, world!"
 print(greet())  # "Hello, world!"
@@ -72,7 +72,7 @@ Lambda functions are essentially a shorthand for simple functions, but they have
 - **Passing to higher-order functions**: When you need a function as an argument
 - **Temporary functions**: When you only need the function once
 
-```python
+```python runnable
 # Good use of lambda
 numbers = [1, 2, 3, 4, 5]
 squared = list(map(lambda x: x ** 2, numbers))
@@ -116,7 +116,7 @@ You'll learn about `map()`, `filter()`, and `sorted()` in detail in the [higher 
 
 `map()` applies a function to every item in an iterable:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 
 # Using lambda with map
@@ -133,7 +133,7 @@ doubled = list(map(double, numbers))
 
 `filter()` keeps only items where the function returns `True`:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 # Using lambda with filter
@@ -149,7 +149,7 @@ print(large_evens)  # [6, 8, 10]
 
 `sorted()` can use a lambda as the `key` parameter to determine sorting order:
 
-```python
+```python runnable
 people = [
     {"name": "Alice", "age": 30},
     {"name": "Bob", "age": 25},
@@ -191,7 +191,7 @@ evens = [x for x in numbers if x % 2 == 0]
 
 `reduce()` (from `functools`) applies a function cumulatively to items in a sequence:
 
-```python
+```python runnable
 from functools import reduce
 
 numbers = [1, 2, 3, 4, 5]
@@ -225,7 +225,7 @@ print(sorted_by_length)  # ['apple', 'banana', 'cherry']
 
 Lambda functions can take multiple arguments:
 
-```python
+```python runnable
 # Calculate area
 area = lambda width, height: width * height
 print(area(5, 10))  # 50
@@ -241,7 +241,7 @@ print(compare(5, 5))  # "equal"
 
 You can use conditional expressions (ternary operators) in lambdas:
 
-```python
+```python runnable
 # Return absolute value
 abs_value = lambda x: x if x >= 0 else -x
 print(abs_value(-5))  # 5
@@ -258,7 +258,7 @@ print(classify(0))   # "zero"
 
 Lambda functions can accept variable arguments:
 
-```python
+```python runnable
 # Lambda with *args
 sum_all = lambda *args: sum(args)
 print(sum_all(1, 2, 3, 4))  # 10
@@ -273,7 +273,7 @@ print(get_info(name="Alice", age=30))
 
 You can nest lambda functions, though this can quickly become hard to read:
 
-```python
+```python runnable
 # Nested lambda (not recommended for complex cases)
 multiply_then_add = lambda x: (lambda y: (lambda z: x * y + z))
 result = multiply_then_add(2)(3)(4)  # 2 * 3 + 4 = 10
@@ -339,7 +339,7 @@ add: Callable[[int, int], int] = lambda x, y: x + y
 
 Lambda functions capture variables from their enclosing scope:
 
-```python
+```python runnable
 # Lambda captures variable from outer scope
 multiplier = 5
 multiply = lambda x: x * multiplier
@@ -447,7 +447,7 @@ result = add_three(1, 2, 3)
 
 Be careful when creating lambdas in loops—they all reference the same variable:
 
-```python
+```python runnable
 # Problem: All functions use the final value
 callbacks = []
 for i in range(3):

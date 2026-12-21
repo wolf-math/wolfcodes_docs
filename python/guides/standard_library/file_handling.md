@@ -39,6 +39,10 @@ So you’ll need to understand how Python handles files safely and efficiently. 
 
 This first guide focuses on the *basics* of opening, reading, and closing files. Later guides can cover CSV, JSON, binary data, and more advanced patterns.
 
+:::tip Running these examples in your browser
+The browser already has a few sample files ready: `example.txt`, `notes.txt`, `data.txt`, `config.json`, `users.json`, `broken.json` and `image.png`. Files you create are kept in memory and disappear when you reload the page. On your own computer, the files live in whatever folder you run Python from.
+:::
+
 ## Opening files
 
 Use `open(path, mode, encoding=...)` to get a **file object**.
@@ -78,7 +82,7 @@ Once a file is open for reading, you can:
 
 ### Read the whole file
 
-```python
+```python runnable
 f = open("example.txt", "r", encoding="utf-8")
 contents = f.read()
 print(contents)
@@ -89,7 +93,7 @@ Be careful with `read()` on very large files because it loads everything into me
 
 ### Read line by line
 
-```python
+```python runnable
 f = open("example.txt", "r", encoding="utf-8")
 
 for line in f:
@@ -160,7 +164,7 @@ The recommended pattern is to use a `with` statement. It:
 - Opens the file
 - Ensures it’s closed automatically, even if an error occurs
 
-```python
+```python runnable
 with open("example.txt", "r", encoding="utf-8") as f:
     for line in f:
         print(line.rstrip())
@@ -182,7 +186,7 @@ with open("output.txt", "w", encoding="utf-8") as f:
 
 So far we’ve used text modes like `"r"` and `"w"`. For **binary data** (images, audio, etc.), use binary modes:
 
-```python
+```python runnable
 # Read binary
 with open("image.png", "rb") as f:
     data = f.read()   # bytes, not str
@@ -199,7 +203,7 @@ with open("copy.png", "wb") as f:
 
 ### File not found
 
-```python
+```python runnable
 try:
     with open("missing.txt", "r", encoding="utf-8") as f:
         contents = f.read()

@@ -272,7 +272,7 @@ The `contextlib` module offers a more compact pattern via the `@contextmanager` 
 
 **Example:**
 
-```python
+```python runnable
 from contextlib import contextmanager
 
 
@@ -288,7 +288,7 @@ def open_upper(path, mode="r", encoding="utf-8"):
 
 **Usage:**
 
-```python
+```python runnable
 with open_upper("data.txt") as lines:
     for line in lines:
         print(line.strip())

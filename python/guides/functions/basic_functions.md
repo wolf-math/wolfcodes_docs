@@ -22,7 +22,7 @@ Functions are:
 - **Returning**: Send results back to the caller
 - **Named**: Give meaningful names to describe what they do
 
-```python
+```python runnable
 def greet(name):
     """Return a greeting message."""
     return f"Hello, {name}!"
@@ -50,7 +50,7 @@ def function_name(parameters):
 
 ### Simple function example
 
-```python
+```python runnable
 def say_hello():
     """Print a greeting."""
     print("Hello, world!")
@@ -62,7 +62,7 @@ say_hello()  # Calls the function, prints "Hello, world!"
 
 Functions can return values using the `return` statement:
 
-```python
+```python runnable
 def add(a, b):
     """Add two numbers and return the result."""
     return a + b
@@ -73,7 +73,7 @@ print(result)  # 8
 
 If a function doesn't have a `return` statement (or has `return` without a value), it returns `None`:
 
-```python
+```python runnable
 def print_sum(a, b):
     """Print the sum but don't return anything."""
     print(a + b)
@@ -86,7 +86,7 @@ print(result)  # None, because there is no return value
 
 To use a function, write its name followed by parentheses. If the function takes parameters, provide arguments inside the parentheses.
 
-```python
+```python runnable
 def greet(name):
     return f"Hello, {name}!"
 
@@ -97,10 +97,10 @@ print(message)  # "Hello, Alice!"
 
 One thing that makes functions great is that they can be called multiple times:
 
-```python
-greet("Alice")  # "Hello, Alice!"
-greet("Bob")    # "Hello, Bob!"
-greet("Charlie")  # "Hello, Charlie!"
+```python runnable
+print(greet("Alice"))  # "Hello, Alice!"
+print(greet("Bob"))    # "Hello, Bob!"
+print(greet("Charlie"))  # "Hello, Charlie!"
 ```
 
 ## Parameters and arguments
@@ -111,7 +111,7 @@ greet("Charlie")  # "Hello, Charlie!"
 
 Positional arguments are passed in order, matching the parameter positions:
 
-```python
+```python runnable
 def subtract(a, b):
     """Subtract b from a."""
     return a - b
@@ -124,7 +124,7 @@ print(result)  # 7
 
 You can also pass arguments by name using keyword arguments:
 
-```python
+```python runnable
 def divide(dividend, divisor):
     """Divide dividend by divisor."""
     return dividend / divisor
@@ -173,7 +173,7 @@ Default parameters let you make some arguments optional. If a caller doesn't pro
 
 Define default values in the function signature using `=`:
 
-```python
+```python runnable
 def greet(name, greeting="Hello"):
     """Greet someone with an optional custom greeting."""
     return f"{greeting}, {name}!"
@@ -187,7 +187,7 @@ print(greet("Charlie", greeting="Good morning"))  # "Good morning, Charlie!"
 
 You can have multiple parameters with defaults:
 
-```python
+```python runnable
 def create_message(name, prefix="Hello", suffix="!", punctuation="."):
     """Create a message with customizable parts."""
     return f"{prefix}, {name}{suffix}{punctuation}"
@@ -252,7 +252,7 @@ def example(a, b, c=1, d=2):
 
 Docstrings are optional but recommended. They document what a function does:
 
-```python
+```python runnable
 def calculate_area(length, width):
     """
     Calculate the area of a rectangle.
@@ -269,7 +269,7 @@ def calculate_area(length, width):
 
 Access a function's docstring with `.__doc__` or `help()`:
 
-```python
+```python runnable
 print(calculate_area.__doc__)
 
 # Output:
@@ -304,7 +304,7 @@ help(calculate_area)
 
 Functions that perform actions (like printing) rather than calculations often don't need to return values:
 
-```python
+```python runnable
 def print_info(name, age):
     """Print user information."""
     print(f"Name: {name}")
@@ -324,7 +324,7 @@ print(result)  # None
 
 Use tuples to return multiple values:
 
-```python
+```python runnable
 def divide_and_remainder(dividend, divisor):
     """Divide and return both quotient and remainder."""
     quotient = dividend // divisor

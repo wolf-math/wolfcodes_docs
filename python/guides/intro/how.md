@@ -13,11 +13,15 @@ source:
 
 Understanding how Python executes your code is crucial for learning Python effectively. 
 
+:::tip Try it
+You can edit any example on this page and press **▶ Run** (or Shift+Enter) to see what it prints. Try to guess the output first.
+:::
+
 ### Top to bottom execution
 
 Python executes your code **from top to bottom**:
 
-```python
+```python runnable
 print("First")
 print("Second")
 print("Third")
@@ -47,7 +51,7 @@ This means:
 - You can write code that has errors, and Python won't complain until you run it and it reaches that line
 - The file can be opened and viewed without any problems. The errors only appear when Python tries to execute the code
 
-```python
+```python runnable
 print("Hello")
 print("World")
 print(oh_no)  # Python doesn't know this has an error until it's run
@@ -65,7 +69,7 @@ Python runs the code up to the error, then stops.
 Variables don't exist until Python reaches the line that creates them. You'll learn more about variables in the next section, but here's the key idea:
 
 This code creates an error:
-```python
+```python runnable
 print(name)  # Error! name doesn't exist yet
 name = "Jimi"
 ```
@@ -76,7 +80,7 @@ name = "Jimi"
 
 
 This code works:
-```python
+```python runnable
 name = "Jimi"
 print(name)  # Works! name exists now, prints "Jimi"
 ```
@@ -94,7 +98,7 @@ Order matters! You can't use a variable before it's created. Python reads your c
 
 Errors don't happen as you write code or open a file. They happen when Python tries to execute a problematic line:
 
-```python
+```python runnable
 print("This runs")
 print("This also runs")
 print(10 / 0)  # Error happens HERE, when this line runs

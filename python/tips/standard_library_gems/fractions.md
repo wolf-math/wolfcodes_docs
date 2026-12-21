@@ -17,7 +17,7 @@ source:
 
 ## What is `Fraction`?
 
-```python
+```python runnable
 from fractions import Fraction
 
 value = Fraction(1, 3) + Fraction(1, 6)

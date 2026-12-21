@@ -161,13 +161,13 @@ raise ExceptionType("Error message")
 
 ### Raising built-in exceptions
 
-```python
+```python runnable
 def divide(a, b):
     if b == 0:
         raise ZeroDivisionError("Cannot divide by zero")
     return a / b
 
-divide(10, 0)  # Raises ZeroDivisionError: Cannot divide by zero
+print(divide(10, 0))  # Raises ZeroDivisionError: Cannot divide by zero
 ```
 
 ### Raising with a message
@@ -186,7 +186,7 @@ def get_age():
 
 When you raise an exception, it propagates up through the call stack until it's caught or the program crashes. This means exceptions raised in a function will bubble up to the caller:
 
-```python
+```python runnable
 def inner_function():
     raise ValueError("Error in inner function")
 
@@ -194,7 +194,7 @@ def outer_function():
     inner_function()  # Exception propagates from here
     print("This won't execute")
 
-outer_function()  # Exception propagates here and crashes the program
+print(outer_function())  # Exception propagates here and crashes the program
 ```
 
 When you learn about exception handling, you'll see how to catch exceptions at different levels and optionally re-raise them to let them continue propagating.
@@ -282,7 +282,7 @@ For beginners, using `pass` is the normal and recommended approach.
 
 You can add attributes to store additional information:
 
-```python
+```python runnable
 class InsufficientFundsError(Exception):
     """Raised when account has insufficient funds."""
     
@@ -311,7 +311,7 @@ The exception stores both the balance and amount as attributes, making it easy t
 
 Create related exceptions by inheriting from a base exception:
 
-```python
+```python runnable
 class DatabaseError(Exception):
     """Base exception for database-related errors."""
     pass
@@ -334,7 +334,7 @@ raise QueryError("Invalid SQL query")
 # Because ConnectionError and QueryError inherit from DatabaseError,
 # they are both instances of DatabaseError
 error = ConnectionError("Connection failed")
-isinstance(error, DatabaseError)  # True
+print(isinstance(error, DatabaseError))  # True
 ```
 
 This hierarchy allows you to catch all database-related errors by catching `DatabaseError`, or catch specific errors like `ConnectionError` individually. Exception handling is covered in detail in the next guide.
@@ -397,7 +397,7 @@ raise ValueError("Invalid value")
 
 3. **Don't raise generic Exception**
 
-```python
+```python runnable
 # Avoid this
 raise Exception("Something went wrong")
 

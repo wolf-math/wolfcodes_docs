@@ -16,7 +16,7 @@ This guide explains how Python executes function calls, what happens when you ca
 
 When Python executes your code, it keeps track of function calls using a **call stack**. Think of it as a stack of plates: each function call adds a new plate to the top, and when a function returns, that plate is removed.
 
-```python
+```python runnable
 def greet(name):
     return f"Hello, {name}!"
 
@@ -63,7 +63,7 @@ When `calculate(3, 4)` is called, Python creates a frame with:
 
 Here's what happens step-by-step when you call a function:
 
-```python
+```python runnable
 def add(a, b):
     total = a + b
     return total
@@ -137,7 +137,7 @@ Each stage shows the stack state at that point in execution. The stack grows fro
 
 When functions call other functions, the stack grows:
 
-```python
+```python runnable
 def level3():
     return "level 3"
 
@@ -174,7 +174,7 @@ Each function waits for the one above it to return before continuing.
 
 **Recursion** is when a function calls itself. Each recursive call adds a new frame to the stack:
 
-```python
+```python runnable
 def countdown(n):
     if n <= 0:
         return
@@ -206,7 +206,7 @@ The stack during the deepest call (`countdown(0)`):
 
 Python has a recursion limit to prevent infinite recursion from consuming all memory:
 
-```python
+```python runnable
 import sys
 
 print(sys.getrecursionlimit())  # Usually 1000 on most systems
@@ -219,18 +219,18 @@ def infinite():
 
 If you exceed the limit, Python raises a `RecursionError`:
 
-```python
+```python runnable
 def recursive(n):
     if n == 0:
         return 0
     return recursive(n - 1)
 
-recursive(10000)  # RecursionError: maximum recursion depth exceeded
+print(recursive(10000))  # RecursionError: maximum recursion depth exceeded
 ```
 
 You can check and modify the limit (though this is rarely needed):
 
-```python
+```python runnable
 import sys
 
 old_limit = sys.getrecursionlimit()
@@ -247,7 +247,7 @@ Increasing the recursion limit can cause a stack overflow, crashing Python. It's
 
 When an exception is raised, Python unwinds the call stack, looking for an exception handler:
 
-```python
+```python runnable
 def inner():
     raise ValueError("Something went wrong!")  # Exception raised here
 
@@ -276,7 +276,7 @@ outer()
 
 If no handler is found, the exception reaches the top of the stack and Python prints a traceback:
 
-```python
+```python runnable
 def cause_error():
     raise ValueError("Unhandled error!")
 
@@ -292,7 +292,7 @@ cause_error()
 
 Exceptions propagate up the call stack until handled:
 
-```python
+```python runnable
 def level3():
     raise ValueError("Error at level 3")
 
@@ -312,7 +312,7 @@ level1()
 
 The traceback shows the entire path:
 
-```python
+```python runnable
 def a():
     b()
 

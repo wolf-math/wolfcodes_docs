@@ -22,7 +22,7 @@ In Python, functions are objects. This isn't just a metaphor or convenient abstr
 
 When you define a function with `def`, Python creates a function object and binds it to a name:
 
-```python
+```python runnable
 def greet(name):
     return f"Hello, {name}!"
 
@@ -33,7 +33,7 @@ print(greet)        # <function greet at 0x...>
 
 The name `greet` is just a variable that references a function object. There's nothing special about it. You can see this by checking its type, examining its attributes, or reassigning the name:
 
-```python
+```python runnable
 def greet(name):
     return f"Hello, {name}!"
 
@@ -52,7 +52,7 @@ print(greet("Alice"))            # "HI, Alice!"
 
 Because functions are objects, they exist in memory independently of their names. You can have multiple names pointing to the same function, or lose the original name entirely:
 
-```python
+```python runnable
 def calculate(x):
     return x * 2
 
@@ -88,7 +88,7 @@ Because functions are objects, you can manipulate them like any other value. Let
 
 When you pass a function as an argument, you're passing a reference to the function object:
 
-```python
+```python runnable
 def apply(func, value):
     """Call func with value and return the result."""
     return func(value)  # func is just a variable holding a function object
@@ -109,7 +109,7 @@ Here's what happens:
 
 You can verify this by checking object identity:
 
-```python
+```python runnable
 def apply(func, value):
     print(f"func is {func}")
     print(f"func's id: {id(func)}")
@@ -127,7 +127,7 @@ result = apply(double, 5)
 
 Functions can create and return other functions. The returned function is just an object like any other:
 
-```python
+```python runnable
 def make_multiplier(factor):
     """Create and return a function that multiplies by factor."""
     def multiply(x):
@@ -152,7 +152,7 @@ The key insight: `make_multiplier` returns a function object, not a result. You 
 
 Functions can be stored in variables, lists, dictionaries, and other data structures:
 
-```python
+```python runnable
 def add(x, y):
     return x + y
 
@@ -189,7 +189,7 @@ Function objects have attributes that store metadata about the function. These a
 
 ### Common function attributes
 
-```python
+```python runnable
 def example(x, y=10):
     """This is a docstring."""
     return x + y
@@ -215,7 +215,7 @@ print(example.__annotations__)    # {} (or dict with type hints)
 
 Function attributes are used by Python's introspection system. Tools like `help()`, `inspect`, and decorators use these attributes:
 
-```python
+```python runnable
 def documented_function(x):
     """A well-documented function."""
     return x * 2
@@ -233,7 +233,7 @@ print(inspect.getdoc(documented_function))
 
 Since functions are objects, you can add your own attributes to them:
 
-```python
+```python runnable
 def process(data):
     return data.upper()
 
@@ -255,7 +255,7 @@ When a function is defined inside another function, the inner function can "reme
 
 A closure is a function that remembers values from its enclosing scope even after that scope has finished executing:
 
-```python
+```python runnable
 def make_multiplier(factor):
     """Create a function that multiplies by factor."""
     def multiply(x):
@@ -280,7 +280,7 @@ Variables referenced in a function but not defined there are called **free varia
 
 Python automatically captures free variables in a closure:
 
-```python
+```python runnable
 def outer():
     x = 10
     y = 20
@@ -296,7 +296,7 @@ print(func())  # 30 (x and y are captured in the closure)
 
 You can inspect what variables a function captures:
 
-```python
+```python runnable
 def make_multiplier(factor):
     def multiply(x):
         return x * factor
@@ -313,7 +313,7 @@ Closures enable powerful patterns:
 
 **Function factories**: Create functions with preset parameters
 
-```python
+```python runnable
 def make_validator(min_val, max_val):
     """Create a validator function for a range."""
     def validate(value):
@@ -327,7 +327,7 @@ print(age_validator(150))  # False
 
 **Stateful functions**: Functions that remember state between calls
 
-```python
+```python runnable
 def make_counter():
     count = 0
     
@@ -347,7 +347,7 @@ print(c2())  # 1 (separate counter with its own state)
 
 **Configuration**: Capture configuration in closures
 
-```python
+```python runnable
 def make_logger(level):
     """Create a logger with a specific level."""
     def log(message):
@@ -365,7 +365,7 @@ info_log("Everything is fine")     # [INFO] Everything is fine
 
 Closures capture variables by reference, not by value. This can cause unexpected behavior in loops:
 
-```python
+```python runnable
 # Problem: all functions see the final value of i
 functions = []
 for i in range(3):

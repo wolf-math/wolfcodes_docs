@@ -17,7 +17,7 @@ List multiplication repeats references, not independent nested objects. This bec
 
 ## What is happening?
 
-```python
+```python runnable
 rows = [[]] * 3
 rows[0].append("x")
 
@@ -44,7 +44,7 @@ This affects other nested mutables too, such as dictionaries or sets.
 
 Use a comprehension to build separate inner objects:
 
-```python
+```python runnable
 rows = [[] for _ in range(3)]
 rows[0].append("x")
 

@@ -14,7 +14,7 @@ source:
 
 **Exception handling** is how Python programs deal with errors gracefully. Instead of crashing when something goes wrong, you can catch exceptions, handle them, and continue running. The `try` and `except` keywords let you write code that anticipates and responds to errors.
 
-```python
+```python runnable
 try:
     result = 10 / 0
 except ZeroDivisionError:
@@ -37,7 +37,7 @@ Understanding `try`/`except` is essential for writing robust Python programs tha
 
 The simplest form catches any exception:
 
-```python
+```python runnable
 try:
     # Code that might raise an exception
     risky_operation()
@@ -52,7 +52,7 @@ However, catching all exceptions is usually too broad. It's better to catch spec
 
 Python has many built-in exception types. Catch the ones you expect:
 
-```python
+```python runnable
 try:
     number = int(input("Enter a number: "))
     result = 100 / number
@@ -77,7 +77,7 @@ except ZeroDivisionError:
 
 ### Example: Handling multiple exceptions
 
-```python
+```python runnable
 try:
     data = {"name": "Alice", "age": 30}
     print(data["email"])  # KeyError
@@ -92,7 +92,7 @@ except ZeroDivisionError:
 
 You can capture the exception object to get more details:
 
-```python
+```python runnable
 try:
     result = int("not a number")
 except ValueError as e:
@@ -106,7 +106,7 @@ The `as e` syntax binds the exception object to the variable `e`, which you can 
 
 Use `else` to run code only if no exception occurred:
 
-```python
+```python runnable
 try:
     number = int(input("Enter a number: "))
 except ValueError:
@@ -193,7 +193,7 @@ def get_age():
 
 ### Accessing dictionary keys
 
-```python
+```python runnable
 user_data = {"name": "Alice", "email": "alice@example.com"}
 
 try:
@@ -209,7 +209,7 @@ print(f"Phone: {phone}")
 
 You can raise exceptions yourself using the `raise` keyword:
 
-```python
+```python runnable
 def divide(a, b):
     if b == 0:
         raise ValueError("Cannot divide by zero")
@@ -237,7 +237,7 @@ except ValueError:
 
 Python exceptions form a hierarchy. Catching a base exception will also catch its subclasses:
 
-```python
+```python runnable
 try:
     risky_operation()
 except Exception:  # Catches all exceptions

@@ -96,7 +96,7 @@ You'll learn more about how Python treats different values as "truthy" or "falsy
 
 `None` represents "no value" or "nothing here." It's Python's way of saying "this doesn't have a value yet" or "this is empty."
 
-```python
+```python runnable
 result = None
 print(result)  # None
 ```

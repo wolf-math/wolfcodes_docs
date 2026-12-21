@@ -17,7 +17,7 @@ source:
 
 ## What is `traceback`?
 
-```python
+```python runnable
 import traceback
 
 try:

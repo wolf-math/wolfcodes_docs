@@ -17,7 +17,7 @@ Mutable default arguments keep state between function calls. This surprises many
 
 ## What is happening?
 
-```python
+```python runnable
 def add_item(item: str, items: list[str] = []) -> list[str]:
     items.append(item)
     return items
@@ -52,12 +52,16 @@ This affects values like:
 
 Use `None` as the default and create a new object inside the function:
 
-```python
+```python runnable
 def add_item(item: str, items: list[str] | None = None) -> list[str]:
     if items is None:
         items = []
     items.append(item)
     return items
+
+
+print(add_item("a"))
+print(add_item("b"))
 ```
 
 Now each call without an explicit `items` argument gets a fresh list.

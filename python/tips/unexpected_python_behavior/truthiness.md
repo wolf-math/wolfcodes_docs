@@ -27,7 +27,7 @@ All of these values are falsy:
 
 That makes code like this easy to write:
 
-```python
+```python runnable
 value = 0
 
 if not value:

@@ -98,7 +98,7 @@ Even though `x = 5` never runs, Python saw it during compilation and marked `x` 
 
 This is why `global` exists:
 
-```python
+```python runnable
 x = 10
 
 def func():
@@ -119,7 +119,7 @@ print(x)  # 5 (global x was modified)
 
 `global` changes how Python compiles your function. Without it, an assignment makes a name local. With it, Python skips the local scope and goes straight to global.
 
-```python
+```python runnable
 x = 1
 
 def func():
@@ -134,14 +134,14 @@ During compilation, `global x` tells Python: "when you see `x` in this function,
 
 Without `global`:
 
-```python
+```python runnable
 x = 1
 
 def func():
     x = 2  # Creates a local binding
     return x
 
-func()  # 2
+print(func())  # 2
 print(x)  # 1  (global unchanged)
 ```
 
@@ -149,7 +149,7 @@ Python sees `x = 2` during compilation and marks `x` as local. The assignment cr
 
 You can use `global` even if the name doesn't exist yet:
 
-```python
+```python runnable
 def func():
     global x
     x = 10  # Creates x in global scope

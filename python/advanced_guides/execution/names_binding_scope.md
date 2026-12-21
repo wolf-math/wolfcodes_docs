@@ -23,7 +23,7 @@ y = x
 
 What happened? Both `x` and `y` now point to the same object `5`. There's no copying, and no storing. These are just two names for the same thing.
 
-```python
+```python runnable
 x = 5
 y = x
 x = 10
@@ -48,7 +48,7 @@ The first line creates a list object and binds `x` to it. The second line create
 
 This is why this works:
 
-```python
+```python runnable
 def add_one(x):
     x = x + 1  # Rebinding the local name
 
@@ -59,7 +59,7 @@ print(n)  # Still 5
 
 And this works differently:
 
-```python
+```python runnable
 def append_item(lst):
     lst.append(4)  # Mutating the object
 
@@ -81,7 +81,7 @@ Python looks up names in this order:
 
 Python looks up names at **runtime**, but which scope a name belongs to is determined when the function is compiled.
 
-```python
+```python runnable
 x = "global"
 
 def outer():
@@ -93,14 +93,14 @@ def outer():
     
     return inner()
 
-outer()  # "local"
+print(outer())  # "local"
 ```
 
 Python looks in `inner()` first, finds `x`, and stops. It never checks enclosing or global.
 
 But what if `inner()` doesn't define `x`?
 
-```python
+```python runnable
 x = "global"
 
 def outer():
@@ -111,7 +111,7 @@ def outer():
     
     return inner()
 
-outer()  # "enclosing"
+print(outer())  # "enclosing"
 ```
 
 Now Python looks in `inner()`, finds nothing, looks in `outer()`, finds `x`, and stops.
@@ -122,7 +122,7 @@ This is **lexical scoping**—Python uses where the code is written, not where i
 
 `global` tells Python: "when you see this name, skip Local and Enclosing and go straight to Global."
 
-```python
+```python runnable
 x = 1
 
 def func():
@@ -135,14 +135,14 @@ print(x)  # 2
 
 Without `global`:
 
-```python
+```python runnable
 x = 1
 
 def func():
     x = 2  # Creates a local binding
     return x
 
-func()  # 2
+print(func())  # 2
 print(x)  # 1  (global unchanged)
 ```
 
@@ -152,7 +152,7 @@ print(x)  # 1  (global unchanged)
 
 `nonlocal` says: "skip Local, but use the nearest Enclosing scope (not Global)."
 
-```python
+```python runnable
 def outer():
     x = 1
     
@@ -163,12 +163,12 @@ def outer():
     inner()
     return x
 
-outer()  # 2
+print(outer())  # 2
 ```
 
 Without `nonlocal`:
 
-```python
+```python runnable
 def outer():
     x = 1
     
@@ -179,7 +179,7 @@ def outer():
     inner()  # 2
     return x
 
-outer()  # 1  (outer's x unchanged)
+print(outer())  # 1  (outer's x unchanged)
 ```
 
 `nonlocal` lets you modify enclosing scope without reaching all the way to global.
@@ -188,7 +188,7 @@ outer()  # 1  (outer's x unchanged)
 
 A closure captures a **name**, not a value. The name is looked up when the function is **called**, not when it's created.
 
-```python
+```python runnable
 def make_func():
     x = 1
     def inner():
@@ -197,22 +197,22 @@ def make_func():
     return inner
 
 f = make_func()
-f()  # 2, not 1
+print(f())  # 2, not 1
 ```
 
 The closure captured the **name** `x`. When `f()` runs, it looks up `x` in the enclosing scope and finds `2`.
 
 This is why this classic gotcha happens:
 
-```python
+```python runnable
 funcs = []
 for i in range(3):
     funcs.append(lambda: i)
 
 # What do these return?
-funcs[0]()  # 2
-funcs[1]()  # 2
-funcs[2]()  # 2
+print(funcs[0]())  # 2
+print(funcs[1]())  # 2
+print(funcs[2]())  # 2
 ```
 
 All three functions capture the **name** `i`. When they're called, `i` has the value `2` (the last value from the loop).
@@ -223,21 +223,21 @@ Each lambda doesn't get its own copy of `i`. They all share the same name.
 
 You need to capture the **value**, not the name. Create a new binding for each iteration:
 
-```python
+```python runnable
 funcs = []
 for i in range(3):
     funcs.append(lambda i=i: i)  # Default argument creates new binding
 
-funcs[0]()  # 0
-funcs[1]()  # 1
-funcs[2]()  # 2
+print(funcs[0]())  # 0
+print(funcs[1]())  # 1
+print(funcs[2]())  # 2
 ```
 
 Default arguments are evaluated at function definition time. Each lambda gets its own `i` parameter bound to the current loop value.
 
 Or use a closure factory:
 
-```python
+```python runnable
 def make_func(n):
     return lambda: n
 
@@ -245,9 +245,9 @@ funcs = []
 for i in range(3):
     funcs.append(make_func(i))
 
-funcs[0]()  # 0
-funcs[1]()  # 1
-funcs[2]()  # 2
+print(funcs[0]())  # 0
+print(funcs[1]())  # 1
+print(funcs[2]())  # 2
 ```
 
 Each call to `make_func(i)` creates a new scope where `n` is bound to the current `i` value.

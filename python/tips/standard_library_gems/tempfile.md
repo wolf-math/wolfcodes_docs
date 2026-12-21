@@ -17,7 +17,7 @@ source:
 
 ## Why it is useful
 
-```python
+```python runnable
 from tempfile import TemporaryDirectory
 from pathlib import Path
 

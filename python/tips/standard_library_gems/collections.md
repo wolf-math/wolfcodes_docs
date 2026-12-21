@@ -30,7 +30,7 @@ Each one makes the intended data shape more obvious.
 
 Counting:
 
-```python
+```python runnable
 from collections import Counter
 
 counts = Counter(["a", "b", "a"])
@@ -48,7 +48,7 @@ groups["python"].append("tips")
 
 Queue-like behavior:
 
-```python
+```python runnable
 from collections import deque
 
 items = deque([1, 2, 3])

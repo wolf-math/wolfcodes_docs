@@ -16,14 +16,14 @@ An **instance** is a concrete object created from a **class**. If a class is a b
 
 Let's start with the simplest possible class:
 
-```python
+```python runnable
 class Car:
     pass  # An empty class—does nothing yet, but it's valid Python!
 ```
 
 You can create an instance by calling the class like a function:
 
-```python
+```python runnable
 my_car = Car()
 print(my_car)  # <__main__.Car object at 0x...>
 ```
@@ -36,7 +36,7 @@ print(my_car)  # <__main__.Car object at 0x...>
 
 You can add data to an instance by assigning to attributes directly:
 
-```python
+```python runnable
 class Car:
     pass
 
@@ -52,7 +52,7 @@ print(my_car.model)  # "Camry"
 
 Each instance can have its own attributes with different values:
 
-```python
+```python runnable
 car1 = Car()
 car1.color = "Blue"
 car1.make = "Toyota"
@@ -75,7 +75,7 @@ You create an instance by **calling the class** like a function. While you can a
 
 The `__init__` method is a special method that runs automatically when you create a new instance. Let's first see that it runs:
 
-```python
+```python runnable
 class Car:
     def __init__(self):
         print("Vrooom! A car was created!")
@@ -92,7 +92,7 @@ Notice that the `print()` statement runs automatically each time you create a ne
 
 Now let's use `__init__` to set up attributes. It's where you set up the instance's initial state:
 
-```python
+```python runnable
 class Car:
     def __init__(self, make, model, color):
         print("Vrooom! A car was created!")
@@ -122,7 +122,7 @@ When you create an instance, here's what happens:
 1. Python allocates a new, empty object
 2. It calls the class's `__init__` method with that object as `self` and any extra arguments you passed
 
-```python
+```python runnable
 my_car = Car("Toyota", "Camry", "Blue")
 # roughly equivalent to:
 my_car = Car.__new__(Car)              # create empty instance (advanced)
@@ -139,7 +139,7 @@ Instance attributes are pieces of data stored on **each individual object**. As 
 
 You can read and modify attributes at any time:
 
-```python
+```python runnable
 class Car:
     def __init__(self, make, model, color):
         self.make = make
@@ -158,7 +158,7 @@ print(my_car.color)   # "Green"
 
 Each instance has its own attributes with different values. Changing one instance does **not** affect another:
 
-```python
+```python runnable
 car1 = Car("Toyota", "Camry", "Blue")
 car2 = Car("Honda", "Civic", "Red")
 
@@ -174,7 +174,7 @@ print(car2.color)  # "Red" (unchanged)
 
 You can read and modify attributes at any time:
 
-```python
+```python runnable
 class BankAccount:
     def __init__(self, owner, balance=0):
         self.owner = owner
@@ -191,7 +191,7 @@ print(account.balance)  # 150
 
 If you try to access an attribute that doesn't exist, you'll get an `AttributeError`:
 
-```python
+```python runnable
 class Car:
     def __init__(self, make):
         self.make = make
@@ -202,7 +202,7 @@ print(my_car.model)  # AttributeError: 'Car' object has no attribute 'model'
 
 You can check if an attribute exists using `hasattr()`:
 
-```python
+```python runnable
 if hasattr(my_car, 'model'):
     print(my_car.model)
 else:
@@ -215,7 +215,7 @@ else:
 
 ### Defining methods
 
-```python
+```python runnable
 class Car:
     def __init__(self, make, model, color):
         self.make = make
@@ -249,7 +249,7 @@ print(my_car.get_info())        # "Green Toyota Camry"
 
 Inside instance methods, `self` is a reference to **the instance that called the method**.
 
-```python
+```python runnable
 class Counter:
     def __init__(self):
         self.value = 0
@@ -273,7 +273,7 @@ Each call to `increment` works on the instance that invoked it. When you call `c
 
 Methods can modify the instance's attributes:
 
-```python
+```python runnable
 class BankAccount:
     def __init__(self, owner, balance=0):
         self.owner = owner
@@ -304,7 +304,7 @@ print(account.get_balance())  # 120
 
 Methods can return values based on the instance's state:
 
-```python
+```python runnable
 class Rectangle:
     def __init__(self, width, height):
         self.width = width
@@ -329,7 +329,7 @@ print(rect.is_square())  # True
 
 Methods can call other methods on the same instance:
 
-```python
+```python runnable
 class Car:
     def __init__(self, make, model, year):
         self.make = make
@@ -359,7 +359,7 @@ Here, `full_info()` calls `get_info()` to build a complete description of the ca
 
 Methods can accept multiple parameters beyond `self`:
 
-```python
+```python runnable
 class Calculator:
     def __init__(self):
         self.history = []
@@ -384,7 +384,7 @@ print(calc.history)          # ['5 + 3 = 8', '4 * 7 = 28']
 
 An attribute defined on `self` is **per-instance**. An attribute defined directly on the class is **shared** by all instances (unless shadowed).
 
-```python
+```python runnable
 class Dog:
     species = "Canis familiaris"   # class attribute (shared)
 
@@ -400,7 +400,7 @@ print(rex.species)   # 'Canis familiaris'
 
 Changing an instance attribute:
 
-```python
+```python runnable
 fido.name = "Mr. Fido"
 print(fido.name)  # 'Mr. Fido'
 print(rex.name)   # 'Rex'
@@ -408,7 +408,7 @@ print(rex.name)   # 'Rex'
 
 Changing a class attribute affects all instances that haven't overridden it:
 
-```python
+```python runnable
 Dog.species = "Canis lupus familiaris"
 print(fido.species)  # 'Canis lupus familiaris'
 print(rex.species)   # 'Canis lupus familiaris'
@@ -420,7 +420,7 @@ The [Class attributes](./class_attributes) guide will go deeper into this distin
 
 Use `isinstance` to check if an object is an instance of a class (or a subclass):
 
-```python
+```python runnable
 class Animal:
     pass
 
@@ -429,23 +429,23 @@ class Dog(Animal):
 
 fido = Dog()
 
-isinstance(fido, Dog)     # True
-isinstance(fido, Animal)  # True (Dog is a subclass of Animal)
-isinstance(fido, object)  # True (everything inherits from object)
+print(isinstance(fido, Dog))     # True
+print(isinstance(fido, Animal))  # True (Dog is a subclass of Animal)
+print(isinstance(fido, object))  # True (everything inherits from object)
 ```
 
 Use `type(obj)` when you need the exact class:
 
-```python
-type(fido) is Dog         # True
-type(fido) is Animal      # False
+```python runnable
+print(type(fido) is Dog)         # True
+print(type(fido) is Animal)      # False
 ```
 
 ## Multiple instances in collections
 
 Instances often live inside lists, dicts, or other collections:
 
-```python
+```python runnable
 class Task:
     def __init__(self, title, done=False):
         self.title = title
