@@ -17,7 +17,7 @@ source:
 
 ## What is happening?
 
-```python
+```python runnable
 a = [1, 2, 3]
 b = [1, 2, 3]
 
@@ -38,7 +38,7 @@ False
 
 Many bugs come from using `is` when the real question is value equality:
 
-```python
+```python runnable
 name = "wolf"
 
 if name is "wolf":

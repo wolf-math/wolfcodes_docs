@@ -41,7 +41,7 @@ print(counts["python"])
 
 It also gives you helpful operations such as most common items:
 
-```python
+```python runnable
 from collections import Counter
 
 counts = Counter(["a", "b", "a", "c", "a"])

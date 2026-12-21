@@ -17,7 +17,7 @@ source:
 
 ## What is happening?
 
-```python
+```python runnable
 data = {"timeout": None}
 
 print(data.get("timeout", 30))
@@ -37,7 +37,7 @@ This is fine when `None` is a valid, meaningful value. The subtle bug appears wh
 
 Consider this:
 
-```python
+```python runnable
 data = {"timeout": None}
 
 if data.get("timeout") is None:
@@ -55,11 +55,13 @@ If your program needs to treat those cases differently, `.get()` alone is not en
 
 Check membership when the distinction matters:
 
-```python
+```python runnable
 if "timeout" in data:
     timeout = data["timeout"]
 else:
     timeout = 30
+
+print(timeout)
 ```
 
 Another useful pattern is to use a sentinel object when `None` is a valid stored value.

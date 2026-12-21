@@ -68,10 +68,14 @@ Let’s write some Python to generate a SHA-1 hash using the standard library.
 As stated above SHA-1 is no longer considered safe. **Do not use SHA-1 in production systems.** 
 :::
 
+:::tip Run it yourself
+Press **▶ Run** under a code block to run it in your browser. Run the blocks in order: they share variables, like cells in a notebook. `input()` opens a small dialog box.
+:::
+
 Using the hashlib library, it's easy to generate a hash from a number of different algorithms. Feel free to try them all. Creating a hash function is beyond the scope of this write up, and generally a bad idea.
 
 
-```python
+```python runnable
 import hashlib
 
 def sha1_hash(input_string):
@@ -88,7 +92,7 @@ def sha1_hash(input_string):
 ```
 
 
-```python
+```python runnable
 input_string = input('Enter a string to hash: ')
 result = sha1_hash(input_string)
 

@@ -81,33 +81,33 @@ range_list = list(range(5))         # [0, 1, 2, 3, 4]
 
 Access individual items using their **index** (position). Indexes start at 0:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
-fruits[0]   # 'apple' (first item)
-fruits[1]   # 'banana' (second item)
-fruits[2]   # 'orange' (third item)
+print(fruits[0])   # 'apple' (first item)
+print(fruits[1])   # 'banana' (second item)
+print(fruits[2])   # 'orange' (third item)
 ```
 
 ### Negative indexing
 
 Use negative numbers to count from the end:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
-fruits[-1]  # 'orange' (last item)
-fruits[-2]  # 'banana' (second to last)
-fruits[-3]  # 'apple' (third from last)
+print(fruits[-1])  # 'orange' (last item)
+print(fruits[-2])  # 'banana' (second to last)
+print(fruits[-3])  # 'apple' (third from last)
 ```
 
 ### Index errors
 
 Trying to access an index that doesn't exist raises an `IndexError`:
 
-```python
+```python runnable
 fruits = ['apple', 'banana']
-fruits[5]  # IndexError: list index out of range
+print(fruits[5])  # IndexError: list index out of range
 ```
 
 ## Modifying lists
@@ -118,7 +118,7 @@ Lists are **mutable**, meaning you can change them after creation.
 
 Assign a new value to an index:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 fruits[1] = 'grape'
 print(fruits)  # ['apple', 'grape', 'orange']
@@ -130,7 +130,7 @@ print(fruits)  # ['apple', 'grape', 'orange']
 
 Add a single item to the end:
 
-```python
+```python runnable
 fruits = ['apple', 'banana']
 fruits.append('orange')
 print(fruits)  # ['apple', 'banana', 'orange']
@@ -140,7 +140,7 @@ print(fruits)  # ['apple', 'banana', 'orange']
 
 Insert an item at a specific position:
 
-```python
+```python runnable
 fruits = ['apple', 'banana']
 fruits.insert(1, 'grape')  # Insert 'grape' at index 1
 print(fruits)  # ['apple', 'grape', 'banana']
@@ -150,7 +150,7 @@ print(fruits)  # ['apple', 'grape', 'banana']
 
 Add multiple items from another list:
 
-```python
+```python runnable
 fruits = ['apple', 'banana']
 more_fruits = ['orange', 'grape']
 fruits.extend(more_fruits)
@@ -159,7 +159,7 @@ print(fruits)  # ['apple', 'banana', 'orange', 'grape']
 
 You can also use `+=`:
 
-```python
+```python runnable
 fruits = ['apple', 'banana']
 fruits += ['orange', 'grape']
 print(fruits)  # ['apple', 'banana', 'orange', 'grape']
@@ -171,7 +171,7 @@ print(fruits)  # ['apple', 'banana', 'orange', 'grape']
 
 Remove the first occurrence of a value:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'apple']
 fruits.remove('apple')
 print(fruits)  # ['banana', 'apple']
@@ -181,7 +181,7 @@ print(fruits)  # ['banana', 'apple']
 
 Remove and return an item by index (defaults to last item):
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 last = fruits.pop()
 print(last)    # 'orange'
@@ -196,7 +196,7 @@ print(fruits)  # ['banana']
 
 Delete an item by index:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 del fruits[1]
 print(fruits)  # ['apple', 'orange']
@@ -206,7 +206,7 @@ print(fruits)  # ['apple', 'orange']
 
 Remove all items:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 fruits.clear()
 print(fruits)  # []
@@ -216,32 +216,32 @@ print(fruits)  # []
 
 **Slicing the list** lets you get a portion of a list using `[start:end]`:
 
-```python
+```python runnable
 numbers = [0, 1, 2, 3, 4, 5]
 
-numbers[1:4]   # [1, 2, 3] (from index 1 up to, but not including, 4)
-numbers[:3]    # [0, 1, 2] (from start to index 3)
-numbers[2:]    # [2, 3, 4, 5] (from index 2 to end)
-numbers[:]     # [0, 1, 2, 3, 4, 5] (copy of entire list)
+print(numbers[1:4])   # [1, 2, 3] (from index 1 up to, but not including, 4)
+print(numbers[:3])    # [0, 1, 2] (from start to index 3)
+print(numbers[2:])    # [2, 3, 4, 5] (from index 2 to end)
+print(numbers[:])     # [0, 1, 2, 3, 4, 5] (copy of entire list)
 ```
 
 ### Step slicing
 
 When slicing the list, add a third number for the step:
 
-```python
+```python runnable
 numbers = [0, 1, 2, 3, 4, 5]
 
-numbers[::2]      # [0, 2, 4] (every 2nd item)
-numbers[1::2]     # [1, 3, 5] (every 2nd item starting at 1)
-numbers[::-1]     # [5, 4, 3, 2, 1, 0] (reversed)
+print(numbers[::2])      # [0, 2, 4] (every 2nd item)
+print(numbers[1::2])     # [1, 3, 5] (every 2nd item starting at 1)
+print(numbers[::-1])     # [5, 4, 3, 2, 1, 0] (reversed)
 ```
 
 ### Modifying slices
 
 You can also modify slices when slicing the list:
 
-```python
+```python runnable
 numbers = [0, 1, 2, 3, 4, 5]
 numbers[1:4] = [10, 20, 30]
 print(numbers)  # [0, 10, 20, 30, 4, 5]
@@ -253,7 +253,7 @@ print(numbers)  # [0, 10, 20, 30, 4, 5]
 
 Get the number of items with [`len()`](../../language_reference/built-in#len):
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 print(len(fruits))  # 3
 ```
@@ -262,19 +262,19 @@ print(len(fruits))  # 3
 
 Check if an item exists with `in`:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
-'apple' in fruits   # True
-'grape' in fruits   # False
-'apple' not in fruits  # False
+print('apple' in fruits)   # True
+print('grape' in fruits)   # False
+print('apple' not in fruits)  # False
 ```
 
 ### Concatenation
 
 Combine lists with `+`:
 
-```python
+```python runnable
 list1 = [1, 2, 3]
 list2 = [4, 5, 6]
 combined = list1 + list2
@@ -285,7 +285,7 @@ print(combined)  # [1, 2, 3, 4, 5, 6]
 
 Repeat a list with `*`:
 
-```python
+```python runnable
 numbers = [1, 2, 3]
 repeated = numbers * 3
 print(repeated)  # [1, 2, 3, 1, 2, 3, 1, 2, 3]
@@ -295,7 +295,7 @@ print(repeated)  # [1, 2, 3, 1, 2, 3, 1, 2, 3]
 
 Loop through items with [`for`](/python/guides/control_flow/for_loops) loops:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
 for fruit in fruits:
@@ -304,7 +304,7 @@ for fruit in fruits:
 
 Get both index and value with [`enumerate()`](../../language_reference/built-in#enumerate):
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
 for index, fruit in enumerate(fruits):
@@ -315,7 +315,7 @@ for index, fruit in enumerate(fruits):
 
 **Unpacking** lets you assign list items to multiple variables at once. The number of variables must match the number of items:
 
-```python
+```python runnable
 my_list = [10, 20, 30]
 a, b, c = my_list
 
@@ -326,7 +326,7 @@ print(c)  # 30
 
 This is especially useful when a function returns a list or when working with fixed-size lists:
 
-```python
+```python runnable
 # Unpacking coordinates
 point = [3, 4]
 x, y = point
@@ -341,7 +341,7 @@ print(f"RGB: ({red}, {green}, {blue})")  # RGB: (255, 128, 64)
 :::warning
 The number of variables must exactly match the number of items in the list, otherwise you'll get a `ValueError`:
 
-```python
+```python runnable
 my_list = [10, 20, 30]
 a, b = my_list  # ValueError: too many values to unpack (expected 2)
 ```
@@ -355,7 +355,7 @@ For unpacking lists with a variable number of items, see [extended unpacking wit
 
 Count how many times an item appears:
 
-```python
+```python runnable
 numbers = [1, 2, 2, 3, 2, 4]
 print(numbers.count(2))  # 3
 ```
@@ -364,7 +364,7 @@ print(numbers.count(2))  # 3
 
 Find the index of the first occurrence:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 print(fruits.index('banana'))  # 1
 ```
@@ -373,7 +373,7 @@ print(fruits.index('banana'))  # 1
 
 Sort the list in place (modifies the original):
 
-```python
+```python runnable
 numbers = [3, 1, 4, 1, 5, 9, 2]
 numbers.sort()
 print(numbers)  # [1, 1, 2, 3, 4, 5, 9]
@@ -387,7 +387,7 @@ print(numbers)  # [9, 5, 4, 3, 2, 1, 1]
 
 Reverse the list in place:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4]
 numbers.reverse()
 print(numbers)  # [4, 3, 2, 1]
@@ -397,7 +397,7 @@ print(numbers)  # [4, 3, 2, 1]
 
 Create a shallow copy:
 
-```python
+```python runnable
 original = [1, 2, 3]
 copied = original.copy()
 copied.append(4)
@@ -408,7 +408,7 @@ print(copied)    # [1, 2, 3, 4]
 :::warning
 Assigning a list to another variable doesn't create a copy. Both variables reference the same list:
 
-```python
+```python runnable
 original = [1, 2, 3]
 reference = original  # Not a copy!
 reference.append(4)
@@ -422,7 +422,7 @@ Use `.copy()` or `[:]` to create a copy.
 
 **List comprehensions** provide a concise way to create lists. Learn more in the [comprehensions guide](./comprehensions):
 
-```python
+```python runnable
 # Create a list of squares
 squares = [x**2 for x in range(5)]
 print(squares)  # [0, 1, 4, 9, 16]
@@ -444,7 +444,7 @@ for x in range(5):
 
 Lists can contain other lists:
 
-```python
+```python runnable
 matrix = [
     [1, 2, 3],
     [4, 5, 6],
@@ -458,7 +458,7 @@ print(matrix[0][1])  # 2 (first row, second column)
 
 ### Building a list incrementally
 
-```python
+```python runnable
 results = []
 for i in range(5):
     results.append(i * 2)
@@ -467,7 +467,7 @@ print(results)  # [0, 2, 4, 6, 8]
 
 ### Filtering items
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5, 6]
 evens = [n for n in numbers if n % 2 == 0]
 print(evens)  # [2, 4, 6]
@@ -475,7 +475,7 @@ print(evens)  # [2, 4, 6]
 
 ### Transforming items
 
-```python
+```python runnable
 words = ['hello', 'world', 'python']
 uppercase = [w.upper() for w in words]
 print(uppercase)  # ['HELLO', 'WORLD', 'PYTHON']
@@ -483,7 +483,7 @@ print(uppercase)  # ['HELLO', 'WORLD', 'PYTHON']
 
 ### Finding items
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 if 'banana' in fruits:
     index = fruits.index('banana')

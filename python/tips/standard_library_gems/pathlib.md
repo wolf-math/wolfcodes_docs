@@ -17,7 +17,7 @@ source:
 
 ## What is `pathlib`?
 
-```python
+```python runnable
 from pathlib import Path
 
 config_path = Path("config") / "settings.json"

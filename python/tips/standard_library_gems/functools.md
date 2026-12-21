@@ -40,7 +40,7 @@ def fibonacci(n: int) -> int:
 
 Pre-filling arguments:
 
-```python
+```python runnable
 from functools import partial
 
 int_base_2 = partial(int, base=2)

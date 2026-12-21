@@ -14,7 +14,7 @@ source:
 
 A **class attribute** is a variable that belongs to the **class itself**, not to any particular instance. All instances of the class share the same class attribute value (unless an instance shadows it with its own attribute of the same name).
 
-```python
+```python runnable
 class Dog:
     species = "Canis familiaris"   # class attribute (shared by all dogs)
 
@@ -49,7 +49,7 @@ The key difference:
 - **Class attributes** — defined directly on the class; shared by all instances
 - **Instance attributes** — defined on `self` in methods (usually `__init__`); unique to each instance
 
-```python
+```python runnable
 class Counter:
     total_count = 0   # class attribute (shared)
 
@@ -72,7 +72,7 @@ print(c2.total_count)  # 0 (same for all)
 
 You can access class attributes through the class or any instance:
 
-```python
+```python runnable
 class Circle:
     pi = 3.14159   # class attribute
 
@@ -96,7 +96,7 @@ When accessed through an instance, Python first looks for an instance attribute 
 
 When you change a class attribute via the class, it affects all instances that haven't overridden it:
 
-```python
+```python runnable
 class Dog:
     species = "Canis familiaris"
 
@@ -113,7 +113,7 @@ print(rex.species)   # 'Canis lupus familiaris'
 
 If you set an attribute with the same name on an instance, you **shadow** the class attribute for that instance only:
 
-```python
+```python runnable
 class Dog:
     species = "Canis familiaris"
 
@@ -133,7 +133,7 @@ Now `fido.species` refers to an instance attribute, while `rex.species` still re
 
 Shadowing is usually unintentional. Be careful when you think you're modifying a class attribute through an instance:
 
-```python
+```python runnable
 class Counter:
     count = 0   # class attribute
 
@@ -151,7 +151,7 @@ The `+=` operator creates a new instance attribute because `c1.count += 1` is eq
 
 To modify a class attribute, access it through the class:
 
-```python
+```python runnable
 Counter.count += 1   # modifies the class attribute
 print(Counter.count)  # 1
 ```
@@ -176,7 +176,7 @@ class User:
 
 You can track data across all instances:
 
-```python
+```python runnable
 class Person:
     population = 0   # class attribute
 
@@ -217,7 +217,7 @@ Logger.log_level = "DEBUG"   # change for all loggers
 
 When a class attribute is a **mutable object** (like a list or dict), all instances share the same object. This can lead to surprising behavior:
 
-```python
+```python runnable
 class Dog:
     tricks = []   # class attribute (shared mutable object)
 
@@ -241,7 +241,7 @@ Both dogs share the same `tricks` list, so tricks added to one appear in the oth
 
 **Solution**: Use instance attributes for mutable data:
 
-```python
+```python runnable
 class Dog:
     def __init__(self, name):
         self.name = name

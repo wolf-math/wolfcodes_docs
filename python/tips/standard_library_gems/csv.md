@@ -19,7 +19,7 @@ The `csv` module is the reliable way to read and write CSV data in Python. It ha
 
 This is fragile:
 
-```python
+```python runnable
 line = 'alice,"New York, NY"'
 print(line.split(","))
 ```
@@ -28,7 +28,7 @@ Quoted commas break simple parsing. `csv` handles that correctly.
 
 ## Prefer the `csv` module
 
-```python
+```python runnable
 import csv
 from io import StringIO
 

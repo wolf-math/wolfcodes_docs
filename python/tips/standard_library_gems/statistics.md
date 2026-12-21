@@ -17,7 +17,7 @@ source:
 
 ## Why it is useful
 
-```python
+```python runnable
 import statistics
 
 scores = [90, 70, 85, 95]

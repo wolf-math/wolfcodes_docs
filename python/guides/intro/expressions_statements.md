@@ -16,9 +16,16 @@ Python code can be divided into two categories: **expressions** and **statements
 
 **Expressions** are code that **produces a value**.
 
-```python
+```python runnable
 5 + 3              # Expression → produces 8
 "hello" + "world"  # Expression → produces "helloworld"
+```
+
+Run that block and nothing appears. Python works out both values, but a script doesn't show a value unless you ask it to. Pass an expression to `print()` to see what it produces:
+
+```python runnable
+print(5 + 3)
+print("hello" + "world")
 ```
 
 :::note
@@ -29,7 +36,7 @@ You'll learn more about expressions when you study [operators](../basic_concepts
 
 **Statements** are code that **does something** but doesn't produce a value you can use directly:
 
-```python
+```python runnable
 print("Hello")  # Statement → prints something (doesn't give you a value back)
 ```
 

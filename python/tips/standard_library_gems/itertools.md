@@ -26,7 +26,7 @@ A few high-value tools cover many cases:
 
 Example:
 
-```python
+```python runnable
 from itertools import chain
 
 values = chain([1, 2], [3, 4])

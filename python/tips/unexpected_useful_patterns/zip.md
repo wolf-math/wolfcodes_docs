@@ -15,7 +15,7 @@ source:
 
 ## What is `zip()`?
 
-```python
+```python runnable
 names = ["Ada", "Grace", "Linus"]
 scores = [95, 99, 88]
 

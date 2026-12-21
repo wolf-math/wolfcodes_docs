@@ -22,7 +22,7 @@ In Python, functions are *first-class citizens*, which means you can:
 - Return them from functions
 - Put them in lists, dicts, and other data structures
 
-```python
+```python runnable
 def shout(name):
     return f"HELLO, {name.upper()}!"
 
@@ -57,7 +57,7 @@ Any function that accepts another function as a parameter is a higher-order func
 
 ### Example: Applying a function to a value
 
-```python
+```python runnable
 def apply_twice(func, value):
     """Call func(value) twice, feeding the result back in."""
     return func(func(value))
@@ -78,7 +78,7 @@ Python includes several higher-order functions in the standard library.
 
 `map(function, iterable)` applies a function to each element of an iterable.
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4]
 
 def square(x):
@@ -98,7 +98,7 @@ squares = list(map(lambda x: x ** 2, numbers))
 
 `filter(function, iterable)` keeps only the items for which the function returns `True`.
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5, 6]
 
 def is_even(x):
@@ -112,7 +112,7 @@ print(evens)  # [2, 4, 6]
 
 `sorted(iterable, key=function)` uses the key function to determine the sort order.
 
-```python
+```python runnable
 words = ["apple", "banana", "kiwi", "cherry"]
 
 # Sort by length
@@ -128,7 +128,7 @@ print(sorted_by_last)    # ['banana', 'apple', 'kiwi', 'cherry']
 
 `reduce(function, iterable)` applies a function cumulatively to the items of an iterable.
 
-```python
+```python runnable
 from functools import reduce
 
 numbers = [1, 2, 3, 4]
@@ -146,7 +146,7 @@ A function that **returns another function** is also a higher-order function.
 
 ### Function factories
 
-```python
+```python runnable
 def make_multiplier(factor):
     """Return a function that multiplies its input by factor."""
     def multiply(x):
@@ -166,7 +166,7 @@ Here, `make_multiplier` is a higher-order function because it **returns** the `m
 
 The returned function remembers values from the outer scope. This is called a **closure**.
 
-```python
+```python runnable
 def make_counter():
     count = 0
 
@@ -189,7 +189,7 @@ A **decorator** is a higher-order function that takes a function, wraps it with 
 
 ### Simple decorator example
 
-```python
+```python runnable
 def debug(func):
     """Print the function name and arguments each time it's called."""
 
@@ -222,7 +222,7 @@ Decorators are used heavily in real-world Python code (web frameworks, testing l
 
 Because lambda functions are small and anonymous, they pair nicely with higher-order functions.
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 
 from functools import reduce

@@ -36,7 +36,7 @@ The loop variable takes on each value from the iterable in turn, and the indente
 
 Loop through each item in a [list](../data_structures/lists):
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
 for fruit in fruits:
@@ -79,7 +79,7 @@ for num in numbers:
 
 Loop through each character in a string:
 
-```python
+```python runnable
 word = "Python"
 
 for char in word:
@@ -100,7 +100,7 @@ Strings are sequences of characters, so loops process them character by characte
 
 As we saw in the [ranges](../data_structures/ranges) section, ranges are perfect for loops:
 
-```python
+```python runnable
 # Count from 0 to 4
 for i in range(5):
     print(i)
@@ -131,7 +131,7 @@ Ranges are memory-efficient and commonly used when you need to repeat code a spe
 
 Loop through items in a [set](../data_structures/sets) (order may vary):
 
-```python
+```python runnable
 colors = {'red', 'green', 'blue'}
 
 for color in colors:
@@ -146,7 +146,7 @@ Sets are unordered, so the iteration order may vary between runs. Don't rely on 
 
 [Tuples](../data_structures/tuples) work just like lists in loops:
 
-```python
+```python runnable
 coordinates = (3, 4)
 
 for coord in coordinates:
@@ -171,7 +171,7 @@ for point in points:
 
 Often you need both the index and the value. Use [`enumerate()`](/python/language_reference/built-in#enumerate) instead of `range(len())`:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 
 # Using enumerate (Pythonic way)
@@ -195,7 +195,7 @@ for index, fruit in enumerate(fruits, start=1):
 
 This is more Pythonic and readable than using `range(len())`:
 
-```python
+```python runnable
 # Less Pythonic (but works)
 for i in range(len(fruits)):
     print(f"{i}: {fruits[i]}")
@@ -205,7 +205,7 @@ for i in range(len(fruits)):
 
 [Dictionaries](/python/guides/data_structures/dictionaries) have special iteration behavior. By default, you iterate over keys:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 # Iterate over keys (default)
@@ -251,7 +251,7 @@ for key, value in person.items():
 
 Exit the loop immediately:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 
 for num in numbers:
@@ -268,7 +268,7 @@ for num in numbers:
 
 Skip to the next iteration:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 
 for num in numbers:
@@ -287,7 +287,7 @@ for num in numbers:
 
 A `for` loop can have an `else` clause that runs if the loop completes normally (without a `break`):
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 
 for num in numbers:
@@ -303,7 +303,7 @@ else:
 
 The `else` clause is useful for search patterns:
 
-```python
+```python runnable
 items = ['apple', 'banana', 'orange']
 target = 'grape'
 
@@ -322,7 +322,7 @@ else:
 
 Loops can be nested (a loop inside another loop):
 
-```python
+```python runnable
 # Nested loop example
 for i in range(3):
     for j in range(2):
@@ -341,7 +341,7 @@ for i in range(3):
 
 Process nested data structures:
 
-```python
+```python runnable
 matrix = [
     [1, 2, 3],
     [4, 5, 6],
@@ -365,7 +365,7 @@ for row in matrix:
 
 Sum or collect values:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 total = 0
 
@@ -382,7 +382,7 @@ print(total)
 
 Collect items that meet a condition:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 evens = []
 
@@ -400,7 +400,7 @@ print(evens)
 
 Search for a specific item:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'orange']
 target = 'banana'
 
@@ -417,7 +417,7 @@ for fruit in fruits:
 
 Create new lists by transforming items:
 
-```python
+```python runnable
 numbers = [1, 2, 3, 4, 5]
 squares = []
 
@@ -434,7 +434,7 @@ print(squares)
 
 Count occurrences:
 
-```python
+```python runnable
 fruits = ['apple', 'banana', 'apple', 'orange', 'apple']
 count = 0
 
@@ -452,7 +452,7 @@ print(count)
 
 Repeat a task a specific number of times:
 
-```python
+```python runnable
 for _ in range(5):
     print("Hello!")
 
@@ -470,7 +470,7 @@ The `_` variable name is a convention meaning "I don't need this value, I just w
 
 Use `zip()` to iterate over multiple sequences simultaneously:
 
-```python
+```python runnable
 names = ['Alice', 'Bob', 'Charlie']
 ages = [25, 30, 35]
 
@@ -510,7 +510,7 @@ List comprehensions will be covered in more detail in the [comprehensions guide]
 - **Use [`zip()`](/python/language_reference/built-in#zip) for parallel iteration**: When you need to process multiple sequences together. See the [built-in functions reference](/python/language_reference/built-in) for more.
 - **Keep loops simple**: If a loop gets complex, consider breaking it into functions
 
-```python
+```python runnable
 # Good: Clear and readable
 fruits = ['apple', 'banana', 'orange']
 for fruit in fruits:

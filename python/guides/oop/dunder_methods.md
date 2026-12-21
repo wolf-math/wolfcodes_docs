@@ -68,7 +68,7 @@ Two of the most useful dunder methods are `__repr__` and `__str__`.
 
 If you only define `__repr__`, Python will fall back to it for `str()` in many contexts.
 
-```python
+```python runnable
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -95,7 +95,7 @@ If your class behaves like a sequence or collection, implement the basic contain
 
 `len(obj)` calls `obj.__len__()`:
 
-```python
+```python runnable
 class TodoList:
     def __init__(self):
         self._items = []
@@ -117,7 +117,7 @@ print(len(todos))  # 2
 `obj[index]` calls `obj.__getitem__(index)`.  
 If you implement `__getitem__` with integer indices starting at 0, your object can often be iterated over automatically:
 
-```python
+```python runnable
 class TodoList:
     def __init__(self):
         self._items = []
@@ -147,15 +147,15 @@ For more control over iteration (especially for non-indexable data), you can imp
 
 `x in obj` calls `obj.__contains__(x)` if defined:
 
-```python
+```python runnable
 class TodoList:
     # ... as above ...
 
     def __contains__(self, title):
         return title in self._items
 
-"Write docs" in todos   # True
-"Go to gym" in todos    # False
+print("Write docs" in todos)   # True
+print("Go to gym" in todos)    # False
 ```
 
 ## Operator overloading: `__add__`, `__eq__`, etc.
@@ -166,7 +166,7 @@ Use this carefully—operator overloading should follow clear, intuitive rules.
 
 ### Equality: `__eq__`
 
-```python
+```python runnable
 class Point:
     def __init__(self, x, y):
         self.x = x
@@ -186,7 +186,7 @@ Returning `NotImplemented` lets Python try the reverse comparison or fall back g
 
 ### Addition: `__add__`
 
-```python
+```python runnable
 class Vector2D:
     def __init__(self, x, y):
         self.x = x
@@ -211,7 +211,7 @@ You can also implement other arithmetic methods like `__sub__`, `__mul__`, and t
 
 To control iteration explicitly, implement `__iter__` and optionally `__next__` (on a separate iterator object).
 
-```python
+```python runnable
 class Countdown:
     def __init__(self, start):
         self.start = start
@@ -235,7 +235,7 @@ Using [`yield`](../../language_reference/keywords/#yield) inside `__iter__` is a
 
 Context managers let you use the `with` statement to manage resources (files, locks, database connections, etc.).
 
-```python
+```python runnable
 class ManagedResource:
     def __enter__(self):
         print("Acquiring resource")

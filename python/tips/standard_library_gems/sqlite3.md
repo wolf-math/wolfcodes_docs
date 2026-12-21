@@ -17,7 +17,7 @@ source:
 
 ## What is `sqlite3`?
 
-```python
+```python runnable
 import sqlite3
 
 conn = sqlite3.connect(":memory:")

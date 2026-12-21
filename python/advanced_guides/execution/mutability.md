@@ -20,7 +20,7 @@ Python has two ways to compare objects: `==` checks if **values** are equal, whi
 
 The `==` operator checks if two objects have the same **value**:
 
-```python
+```python runnable
 a = [1, 2, 3]
 b = [1, 2, 3]
 print(a == b)  # True - same values
@@ -32,7 +32,7 @@ Even though `a` and `b` are different objects in memory, they contain the same v
 
 The `is` operator checks if two names reference the **same object**:
 
-```python
+```python runnable
 a = [1, 2, 3]
 b = [1, 2, 3]
 print(a is b)  # False - different objects
@@ -81,7 +81,7 @@ Every object in Python has a unique **identity**—think of it as the object's m
 
 ### Understanding `id()`
 
-```python
+```python runnable
 a = [1, 2, 3]
 b = [1, 2, 3]
 c = a
@@ -100,7 +100,7 @@ Two objects with the same value can have different identities. Two names referen
 
 When you mutate an object, its identity stays the same:
 
-```python
+```python runnable
 my_list = [1, 2, 3]
 original_id = id(my_list)
 
@@ -127,7 +127,7 @@ Sometimes you want a copy of an object. Python offers two types: **shallow copie
 
 A **shallow copy** creates a new object, but it doesn't recursively copy nested objects. Instead, it copies references to the nested objects.
 
-```python
+```python runnable
 import copy
 
 original = [[1, 2], [3, 4]]
@@ -142,7 +142,7 @@ print(original[0] is shallow[0])  # True - same nested list
 
 When you modify a nested object in a shallow copy, the original is also affected:
 
-```python
+```python runnable
 original = [[1, 2], [3, 4]]
 shallow = copy.copy(original)
 
@@ -157,7 +157,7 @@ This happens because `shallow[0]` and `original[0]` reference the same list obje
 
 A **deep copy** creates a new object and recursively copies all nested objects:
 
-```python
+```python runnable
 import copy
 
 original = [[1, 2], [3, 4]]
@@ -170,7 +170,7 @@ print(original[0] is deep[0])  # False - different nested lists too!
 
 Now modifications to the deep copy don't affect the original:
 
-```python
+```python runnable
 original = [[1, 2], [3, 4]]
 deep = copy.deepcopy(original)
 
@@ -195,7 +195,7 @@ print(original)  # [[1, 2], [3, 4]] - unchanged!
 
 Some types have built-in copy methods that create shallow copies:
 
-```python
+```python runnable
 import copy
 
 # Lists
@@ -228,7 +228,7 @@ print(shallow == deep)      # True
 
 For nested structures, the difference between shallow and deep copies becomes clear:
 
-```python
+```python runnable
 import copy
 
 # Nested list example
@@ -251,7 +251,7 @@ For deep copies, always use `copy.deepcopy()`. The built-in `.copy()` methods on
 
 You might notice something surprising with small integers:
 
-```python
+```python runnable
 a = 256
 b = 256
 print(a is b)  # True - same object!
@@ -267,7 +267,7 @@ This is called **interning**. CPython (the standard Python implementation) cache
 
 **Important:** This is an implementation detail. Don't write code that depends on it:
 
-```python
+```python runnable
 # BAD: Don't do this
 a = 100
 b = 100
@@ -298,14 +298,14 @@ Strings in Python are **immutable**—once created, they cannot be changed. This
 
 ### What immutability means
 
-```python
+```python runnable
 text = "Hello"
 text[0] = "h"  # TypeError: 'str' object does not support item assignment
 ```
 
 You cannot modify a string in place. Any operation that appears to change a string actually creates a new string:
 
-```python
+```python runnable
 text = "Hello"
 new_text = text.upper()  # Creates a new string
 print(text)      # "Hello" - original unchanged
@@ -318,7 +318,7 @@ print(new_text)  # "HELLO" - new object
 
 Since strings can't be changed, you can safely pass them around without worrying about accidental modifications:
 
-```python
+```python runnable
 def process_name(name):
     # Can't accidentally modify 'name' here
     return name.upper()
@@ -344,7 +344,7 @@ user_data = {"alice": 25, "bob": 30}
 
 Like small integers, Python interns some strings (string literals, some computed strings). This allows string identity checks to work for common cases:
 
-```python
+```python runnable
 a = "hello"
 b = "hello"
 print(a is b)  # True - same object (usually, but don't rely on it!)

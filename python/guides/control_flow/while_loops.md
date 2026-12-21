@@ -33,7 +33,7 @@ The condition is evaluated before each iteration. If it's truthy, the indented c
 
 ## Simple example
 
-```python
+```python runnable
 count = 0
 
 while count < 5:
@@ -59,7 +59,7 @@ Both loops repeat code, but they're used in different situations:
 - **[For loops](/python/guides/control_flow/for_loops)**: When you know what you're iterating over ([lists](/python/guides/data_structures/lists), [ranges](/python/guides/data_structures/ranges), etc.) or how many times to repeat
 - **While loops**: When you need to repeat until a condition changes, and you don't know the exact number of iterations
 
-```python
+```python runnable
 # For loop: iterate over a known sequence
 for i in range(5):
     print(i)
@@ -93,7 +93,7 @@ Both achieve the same result, but for loops are generally preferred when you kno
 
 Use a counter variable to control the loop:
 
-```python
+```python runnable
 count = 0
 while count < 10:
     print(count)
@@ -116,7 +116,7 @@ while count < 10:
 
 Continue until valid input is received:
 
-```python
+```python runnable
 age = None
 
 while age is None:
@@ -139,7 +139,7 @@ The [`isdigit`](/python/language_reference/string#isdigit) method checks if a st
 
 Loop until a condition is met:
 
-```python
+```python runnable
 total = 0
 number = 1
 
@@ -161,7 +161,7 @@ print(f"Total: {total}")
 
 Create interactive menus:
 
-```python
+```python runnable
 choice = ""
 
 while choice != "quit":
@@ -198,7 +198,7 @@ An **infinite loop** is a loop that never stops because its condition never beco
 
 ### Unintentional infinite loops
 
-```python
+```python runnable
 # BUG: This runs forever!
 count = 0
 while count < 5:
@@ -222,7 +222,7 @@ To stop an infinite loop type `ctrl + c` in the terminal. On Mac it's still `ctr
 
 Sometimes you want an infinite loop (often with a `break` statement):
 
-```python
+```python runnable
 while True:  # Infinite loop
     user_input = input("Enter 'quit' to exit: ")
     if user_input == "quit":
@@ -245,7 +245,7 @@ while True:  # Infinite loop
 
 Use `break` to exit when needed:
 
-```python
+```python runnable
 while True:
     number = int(input("Enter a number (negative to stop): "))
     if number < 0:
@@ -267,7 +267,7 @@ while True:
 
 Exit the loop immediately:
 
-```python
+```python runnable
 count = 0
 while count < 10:
     if count == 5:
@@ -287,7 +287,7 @@ while count < 10:
 
 Skip to the next iteration:
 
-```python
+```python runnable
 count = 0
 while count < 10:
     count += 1
@@ -311,7 +311,7 @@ Be careful with `continue` in while loops. Make sure you update any loop variabl
 
 A `while` loop can have an `else` clause that runs if the loop completes normally (without a `break`):
 
-```python
+```python runnable
 count = 0
 while count < 5:
     print(count)
@@ -345,7 +345,7 @@ else:
 
 The `else` clause is useful for checking if a loop found what it was looking for:
 
-```python
+```python runnable
 numbers = [1, 3, 5, 7, 9]
 target = 4
 index = 0
@@ -366,7 +366,7 @@ else:
 
 While loops can be nested, just like for loops:
 
-```python
+```python runnable
 row = 0
 while row < 3:
     col = 0
@@ -388,7 +388,7 @@ Many for loops can be rewritten as while loops, and vice versa:
 
 ### For loop to while loop
 
-```python
+```python runnable
 # For loop
 for i in range(5):
     print(i)
@@ -416,7 +416,7 @@ while i < 5:
 
 ### While loop to for loop
 
-```python
+```python runnable
 # While loop
 items = ['apple', 'banana', 'orange']
 count = 0
@@ -447,7 +447,7 @@ for item in items:
 
 Continue asking until valid input:
 
-```python
+```python runnable
 while True:
     age = input("Enter your age: ")
     if age.isdigit() and 0 <= int(age) <= 120:
@@ -468,7 +468,7 @@ while True:
 
 Many games use while loops:
 
-```python
+```python runnable
 game_running = True
 score = 0
 
@@ -494,7 +494,7 @@ while game_running:
 
 ### Processing data until a condition
 
-```python
+```python runnable
 numbers = []
 while True:
     num = input("Enter a number (or 'done' to finish): ")
@@ -514,7 +514,7 @@ print(f"Sum: {sum(numbers)}")
 
 ### Retry logic
 
-```python
+```python runnable
 max_attempts = 3
 attempts = 0
 

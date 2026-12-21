@@ -102,7 +102,7 @@ You can think of:
 
 Consider this generator:
 
-```python
+```python runnable
 def demo():
     print("Start")
     yield 1
@@ -113,7 +113,7 @@ def demo():
 
 Walk through step by step:
 
-```python
+```python runnable
 g = demo()      # Nothing printed yet
 
 next(g)
@@ -244,11 +244,11 @@ total = sum(x * x for x in range(10_000_000))
 
 Generator expressions produce **generators**, which are **single‑pass iterators**:
 
-```python
+```python runnable
 gen = (x * x for x in range(3))
 
-list(gen)   # [0, 1, 4]
-list(gen)   # [] — already exhausted
+print(list(gen))   # [0, 1, 4]
+print(list(gen))   # [] — already exhausted
 ```
 
 If you need to loop again, recreate the generator expression or materialize to a list.
@@ -344,16 +344,16 @@ Normally, `next(gen)` is like `gen.send(None)`.
 
 You can also send a value back in:
 
-```python
+```python runnable
 def echo():
     received = yield "ready"
     while True:
         received = yield f"you said: {received}"
 
 g = echo()
-next(g)              # 'ready'
-g.send("hello")      # 'you said: hello'
-g.send("world")      # 'you said: world'
+print(next(g))              # 'ready'
+print(g.send("hello"))      # 'you said: hello'
+print(g.send("world"))      # 'you said: world'
 ```
 
 This is useful for:

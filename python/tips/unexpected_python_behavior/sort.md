@@ -17,7 +17,7 @@ source:
 
 ## What is happening?
 
-```python
+```python runnable
 numbers = [3, 1, 2]
 result = numbers.sort()
 
@@ -42,9 +42,10 @@ This design helps make mutation explicit. It prevents code from accidentally tre
 
 The bug usually appears when code writes:
 
-```python
+```python runnable
 numbers = [3, 1, 2]
 sorted_numbers = numbers.sort()
+print(sorted_numbers)
 ```
 
 Now `sorted_numbers` is `None`.
@@ -53,15 +54,19 @@ Now `sorted_numbers` is `None`.
 
 Use `sort()` when you intentionally want to mutate the existing list:
 
-```python
+```python runnable
+numbers = [3, 1, 2]
 numbers.sort()
+print(numbers)
 ```
 
 Use `sorted()` when you want a new sorted value:
 
-```python
+```python runnable
 numbers = [3, 1, 2]
 sorted_numbers = sorted(numbers)
+print(numbers)
+print(sorted_numbers)
 ```
 
 ## Rules of thumb

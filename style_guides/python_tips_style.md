@@ -430,6 +430,8 @@ Avoid examples that are:
 
 If an example needs setup, keep it minimal and visible in the same code block.
 
+Mark self-contained examples that print a result as `runnable` (```` ```python runnable ````) so readers can run them in the browser. See [Runnable Python examples](./master_guides_style#runnable-python-examples) in the master guide style.
+
 ## Scope control
 
 This section should stay selective.

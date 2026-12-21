@@ -21,7 +21,7 @@ A **range** is an immutable sequence of integers that follows a pattern defined 
 - **Indexed**: Can access values by position
 - **Sequence-like**: Support indexing, slicing the range, and membership testing
 
-```python
+```python runnable
 # Range from 0 to 4 (not including 5)
 numbers = range(5)
 print(list(numbers))  # [0, 1, 2, 3, 4]
@@ -47,7 +47,7 @@ range(start, stop, step)  # Start at start, step by step, up to (but not includi
 
 Start at 0 and count up to (but not including) the stop value:
 
-```python
+```python runnable
 # Range from 0 to 4
 r = range(5)
 print(list(r))  # [0, 1, 2, 3, 4]
@@ -59,7 +59,7 @@ print(r[4])     # 4
 
 Specify both start and stop values:
 
-```python
+```python runnable
 # Range from 2 to 4
 r = range(2, 5)
 print(list(r))  # [2, 3, 4]
@@ -71,7 +71,7 @@ print(r[-1])    # 4
 
 Add a step value to control the increment:
 
-```python
+```python runnable
 # Range from 0 to 8, step by 2
 r = range(0, 10, 2)
 print(list(r))  # [0, 2, 4, 6, 8]
@@ -89,7 +89,7 @@ print(r[0])     # 10
 
 Access individual values by index:
 
-```python
+```python runnable
 r = range(0, 10, 2)
 print(r[0])   # 0
 print(r[1])   # 2
@@ -102,7 +102,7 @@ print(r[-2])  # 6 (second to last)
 
 Slice the range to create new ranges:
 
-```python
+```python runnable
 r = range(0, 10, 2)
 print(list(r))       # [0, 2, 4, 6, 8]
 
@@ -118,7 +118,7 @@ print(list(end_slice))  # [6, 8]
 
 Check if a value is in the range:
 
-```python
+```python runnable
 r = range(0, 10, 2)
 print(4 in r)   # True
 print(5 in r)   # False
@@ -134,7 +134,7 @@ Membership testing with ranges is very efficient because it's computed mathemati
 
 Get the number of values in a range:
 
-```python
+```python runnable
 print(len(range(10)))        # 10
 print(len(range(2, 10)))     # 8
 print(len(range(0, 10, 2)))  # 5
@@ -145,7 +145,7 @@ print(len(range(10, 0, -1))) # 10
 
 Access the start, stop, and step values directly:
 
-```python
+```python runnable
 r = range(3, 9, 2)
 print(r.start)  # 3
 print(r.stop)   # 9
@@ -203,7 +203,7 @@ reverse = list(range(10, 0, -1))
 
 Count how many times a value appears (always 0 or 1 for ranges):
 
-```python
+```python runnable
 r = range(0, 10, 2)
 print(r.count(4))  # 1
 print(r.count(5))  # 0
@@ -214,20 +214,20 @@ print(r.count(0))  # 1
 
 Find the index of a value:
 
-```python
+```python runnable
 r = range(0, 10, 2)
 print(r.index(4))  # 2
 print(r.index(0))  # 0
 print(r.index(8))  # 4
 
-r.index(5)  # ValueError: 5 is not in range
+print(r.index(5))  # ValueError: 5 is not in range
 ```
 
 ## Common patterns
 
 ### Checking if a number is in a range
 
-```python
+```python runnable
 age = 25
 if age in range(18, 66):  # 18 to 65 (inclusive)
     print("Working age")
@@ -241,7 +241,7 @@ if score in range(90, 101):  # 90 to 100
 
 Ranges are useful for generating valid indices for other sequences:
 
-```python
+```python runnable
 items = ['a', 'b', 'c', 'd']
 indices = range(len(items))  # range(0, 4)
 print(list(indices))  # [0, 1, 2, 3]
@@ -307,15 +307,15 @@ This efficiency makes ranges ideal for representing large sequences without mate
 
 Ranges only work with integers:
 
-```python
+```python runnable
 # Valid: integers only
 range(10)
 range(0, 10, 2)
 range(10, 0, -1)
 
 # Invalid: floats not allowed
-range(0.0, 10.0)  # TypeError: 'float' object cannot be interpreted as an integer
-range(0, 10, 0.5)  # TypeError
+print(range(0.0, 10.0))  # TypeError: 'float' object cannot be interpreted as an integer
+print(range(0, 10, 0.5))  # TypeError
 ```
 
 If you need non-integer sequences, you'll need to create them differently (we'll cover this when discussing loops).
@@ -324,7 +324,7 @@ If you need non-integer sequences, you'll need to create them differently (we'll
 
 Ranges are commonly used with [for loops](/python/guides/control_flow/for_loops) to repeat actions a specific number of times or to iterate through sequences. We'll explore loops in detail in the next section, but here's a brief preview:
 
-```python
+```python runnable
 # Ranges work perfectly with for loops
 # (Loops will be covered in detail later)
 for i in range(5):
@@ -341,7 +341,7 @@ For now, focus on understanding ranges as sequences that you can inspect, conver
 - **Use negative steps for reverse sequences**: More readable than complex calculations
 - **Take advantage of lazy evaluation**: Ranges compute values on demand, saving memory
 
-```python
+```python runnable
 # Good: Create range without converting
 r = range(1000)
 

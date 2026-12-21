@@ -19,7 +19,7 @@ Structural pattern matching with `match` can make some branching code much clear
 
 `match` lets you branch on patterns:
 
-```python
+```python runnable
 command = ["move", 10, 20]
 
 match command:

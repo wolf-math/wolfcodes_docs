@@ -40,7 +40,7 @@ low, high = min_max([3, 7, 1, 9])
 
 Looping over pairs:
 
-```python
+```python runnable
 pairs = [("a", 1), ("b", 2)]
 
 for key, value in pairs:

@@ -19,13 +19,13 @@ source:
 
 Floating-point arithmetic can surprise people:
 
-```python
+```python runnable
 print(0.1 + 0.2)
 ```
 
 With `Decimal`, you get exact decimal semantics:
 
-```python
+```python runnable
 from decimal import Decimal
 
 total = Decimal("0.1") + Decimal("0.2")

@@ -19,7 +19,7 @@ Python loops can have an `else` block. This is unusual, but it can be useful whe
 
 In a `for` or `while` loop, the `else` block runs if the loop finishes normally.
 
-```python
+```python runnable
 items = [1, 3, 5]
 
 for item in items:

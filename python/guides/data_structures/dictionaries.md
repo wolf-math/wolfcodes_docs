@@ -77,44 +77,44 @@ The literal syntax `{}` is more common and Pythonic than using the `dict()` cons
 
 Access values using square brackets and the key:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
-person['name']  # 'Alice'
-person['age']   # 30
-person['city']  # 'Boston'
+print(person['name'])  # 'Alice'
+print(person['age'])   # 30
+print(person['city'])  # 'Boston'
 ```
 
 ### Using variables as keys
 
 Variables can be used as keys:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 key = 'name'
 
-person[key]  # 'Alice'
+print(person[key])  # 'Alice'
 ```
 
 ### Key errors
 
 Trying to access a key that doesn't exist raises a `KeyError`:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
-person['city']  # KeyError: 'city'
+print(person['city'])  # KeyError: 'city'
 ```
 
 ### `get()` method
 
 Use `get()` to safely access values without raising errors:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 
-person.get('name')      # 'Alice'
-person.get('city')      # None (key doesn't exist, returns None)
-person.get('city', 'Unknown')  # 'Unknown' (default value if key missing)
+print(person.get('name'))      # 'Alice'
+print(person.get('city'))      # None (key doesn't exist, returns None)
+print(person.get('city', 'Unknown'))  # 'Unknown' (default value if key missing)
 ```
 
 ## Modifying dictionaries
@@ -123,7 +123,7 @@ person.get('city', 'Unknown')  # 'Unknown' (default value if key missing)
 
 Use bracket notation to add new items or update existing ones:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 
 # Update existing key
@@ -139,7 +139,7 @@ print(person)  # {'name': 'Alice', 'age': 31, 'city': 'Boston'}
 
 Update multiple items at once:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 person.update({'age': 31, 'city': 'Boston', 'job': 'Engineer'})
 print(person)  # {'name': 'Alice', 'age': 31, 'city': 'Boston', 'job': 'Engineer'}
@@ -158,7 +158,7 @@ person.update(age=31, city='Boston')
 
 Remove a key-value pair using `del`:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 del person['city']
 print(person)  # {'name': 'Alice', 'age': 30}
@@ -168,7 +168,7 @@ print(person)  # {'name': 'Alice', 'age': 30}
 
 Remove and returns a value:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 city = person.pop('city')
 print(city)    # 'Boston'
@@ -182,7 +182,7 @@ city = person.pop('city', 'Unknown')  # Returns 'Unknown' if 'city' not found
 
 Remove and returns the last key-value pair (as a tuple):
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 item = person.popitem()
 print(item)    # ('city', 'Boston')
@@ -193,7 +193,7 @@ print(person)  # {'name': 'Alice', 'age': 30}
 
 Remove all items:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 person.clear()
 print(person)  # {}
@@ -203,7 +203,7 @@ print(person)  # {}
 
 Dictionaries can contain other dictionaries:
 
-```python
+```python runnable
 students = {
     'Alice': {'age': 20, 'grade': 'A'},
     'Bob': {'age': 21, 'grade': 'B'},
@@ -264,7 +264,7 @@ mixed = {
 
 Get all keys as a view object:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 keys = person.keys()
@@ -279,7 +279,7 @@ print(key_list)  # ['name', 'age', 'city']
 
 Get all values as a view object:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 values = person.values()
@@ -294,7 +294,7 @@ print(value_list)  # ['Alice', 30, 'Boston']
 
 Get all key-value pairs as tuples:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 items = person.items()
@@ -315,7 +315,7 @@ The `keys()`, `values()`, and `items()` methods return view objects that reflect
 
 By default, iterating over a dictionary gives you the keys:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 for key in person:
@@ -333,7 +333,7 @@ This is equivalent to `for key in person.keys():`.
 
 Use `.keys()` to make your intention clear:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 for key in person.keys():
@@ -344,7 +344,7 @@ for key in person.keys():
 
 Use `.values()` to iterate over values only:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 for value in person.values():
@@ -360,7 +360,7 @@ for value in person.values():
 
 Use `.items()` to get both keys and values:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 
 for key, value in person.items():
@@ -376,7 +376,7 @@ This uses tuple unpacking. Each item from `.items()` is a `(key, value)` tuple.
 
 ### Practical iteration examples
 
-```python
+```python runnable
 scores = {'Alice': 95, 'Bob': 87, 'Charlie': 92}
 
 # Find the highest score
@@ -407,7 +407,7 @@ print(f"Average score: {average}")
 
 Get the number of key-value pairs with [`len()`](/python/language_reference/built-in#len):
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30, 'city': 'Boston'}
 print(len(person))  # 3
 ```
@@ -416,20 +416,20 @@ print(len(person))  # 3
 
 Check if a key exists using `in`:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 
-'name' in person      # True
-'city' in person      # False
-'Alice' in person     # False (checks keys, not values!)
+print('name' in person)      # True
+print('city' in person)      # False
+print('Alice' in person)     # False (checks keys, not values!)
 ```
 
 To check if a value exists:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 
-'Alice' in person.values()  # True
+print('Alice' in person.values())  # True
 ```
 
 ### Checking for key before access
@@ -453,7 +453,7 @@ city = person.get('city', 'Unknown')
 
 Create a copy of a dictionary:
 
-```python
+```python runnable
 original = {'name': 'Alice', 'age': 30}
 copied = original.copy()
 copied['age'] = 31
@@ -465,7 +465,7 @@ print(copied)    # {'name': 'Alice', 'age': 31}
 :::warning
 Assigning a dictionary to another variable doesn't create a copy. Below both `original` and `reference` variables refer to the same dictionary:
 
-```python
+```python runnable
 original = {'name': 'Alice', 'age': 30}
 reference = original  # Not a copy!
 reference['age'] = 31
@@ -479,7 +479,7 @@ Use `.copy()` or `dict()` constructor to create a copy.
 
 Get a value, or set a default if the key doesn't exist:
 
-```python
+```python runnable
 person = {'name': 'Alice', 'age': 30}
 
 # Key exists: returns existing value
@@ -525,7 +525,7 @@ data['city'] = 'Boston'
 
 Use a dictionary to count how many times each item appears in a sequence:
 
-```python
+```python runnable
 words = ['apple', 'banana', 'apple', 'orange', 'banana', 'apple']
 counts = {}
 
@@ -539,7 +539,7 @@ print(counts)  # {'apple': 3, 'banana': 2, 'orange': 1}
 
 Organize items into groups based on a shared characteristic:
 
-```python
+```python runnable
 students = [
     ('Alice', 'Math'),
     ('Bob', 'Science'),
@@ -580,7 +580,7 @@ merged = dict1 | dict2
 
 Use dictionaries to map one value to another, like translating codes to descriptions:
 
-```python
+```python runnable
 grades = {
     'A': 'Excellent',
     'B': 'Good',
@@ -616,7 +616,7 @@ evens = {x: x*2 for x in range(5) if x % 2 == 0}
 - **Be careful with copying**: Use `.copy()` when you need an independent copy
 - **Use `in` for key membership**: Fast and readable
 
-```python
+```python runnable
 # Good: Descriptive keys and safe access
 person = {'name': 'Alice', 'age': 30}
 name = person.get('name', 'Unknown')

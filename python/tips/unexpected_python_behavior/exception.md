@@ -17,7 +17,7 @@ The order of `except` blocks matters, and broad handlers such as `except Excepti
 
 ## What is happening?
 
-```python
+```python runnable
 try:
     value = int("abc")
 except Exception:
@@ -43,7 +43,7 @@ It also makes debugging harder because the original error path is blurred.
 
 Catch the specific error you expect:
 
-```python
+```python runnable
 try:
     value = int("abc")
 except ValueError:

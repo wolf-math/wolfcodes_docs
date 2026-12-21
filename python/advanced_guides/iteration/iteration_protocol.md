@@ -105,14 +105,14 @@ Under the hood, these map onto the dunder methods:
 
 You can experiment in a REPL:
 
-```python
+```python runnable
 data = [10, 20, 30]
 it = iter(data)        # calls data.__iter__()
 
-next(it)               # calls it.__next__(), returns 10
-next(it)               # returns 20
-next(it)               # returns 30
-next(it)               # raises StopIteration
+print(next(it))               # calls it.__next__(), returns 10
+print(next(it))               # returns 20
+print(next(it))               # returns 30
+print(next(it))               # raises StopIteration
 ```
 
 Thinking in terms of `iter()` and `next()` is the cleanest way to “see” what your code is really doing.
@@ -136,7 +136,7 @@ Most iterators are **single‑pass**:
 
 ### A very common bug
 
-```python
+```python runnable
 it = iter([1, 2, 3])
 
 for x in it:
@@ -231,7 +231,7 @@ This is how many of Python’s built‑in containers work.
 Sometimes you don’t need a separate iterator class.  
 Instead, the object both **holds state** and **implements the iterator protocol**:
 
-```python
+```python runnable
 class CountDown:
     def __init__(self, start):
         self.current = start
@@ -255,10 +255,10 @@ class CountDown:
 
 - It’s naturally **stateful and single‑pass**:
 
-  ```python
+  ```python runnable
   cd = CountDown(3)
-  list(cd)      # [3, 2, 1]
-  list(cd)      # [] — already exhausted
+  print(list(cd))      # [3, 2, 1]
+  print(list(cd))      # [] — already exhausted
   ```
 
 Be explicit in your docs if you choose this pattern: let callers know it’s single‑use.
@@ -362,7 +362,7 @@ The takeaway: let generators finish naturally; don’t raise `StopIteration` by 
 
 Consider a generator function:
 
-```python
+```python runnable
 def countdown(n):
     while n > 0:
         yield n
@@ -377,12 +377,12 @@ When you call `countdown(3)`, you don’t run the body right away. Instead, you 
 
 So everything we’ve said about iterators applies directly:
 
-```python
+```python runnable
 gen = countdown(3)
-next(gen)     # 3
-next(gen)     # 2
-next(gen)     # 1
-next(gen)     # raises StopIteration
+print(next(gen))     # 3
+print(next(gen))     # 2
+print(next(gen))     # 1
+print(next(gen))     # raises StopIteration
 ```
 
 Comparing styles:
@@ -454,9 +454,9 @@ Quick checklist:
 
 If `it1` and `it2` interfere with each other, you probably don’t have a true **re‑iterable** container; you might be working with a single shared iterator instead.
 
-Here is a small “probe” snippet you can adapt:
+Here is a small “probe” snippet you can adapt. Run it to compare a list with an iterator over the same values, then try it on your own objects:
 
-```python
+```python runnable
 def inspect_iterable(x, n=3):
     print("type:", type(x))
 
@@ -475,6 +475,10 @@ def inspect_iterable(x, n=3):
         print("  ", next(it2))
     except StopIteration:
         print("  <exhausted immediately>")
+
+
+inspect_iterable([10, 20, 30])        # a list: each iter() starts fresh
+inspect_iterable(iter([10, 20, 30]))  # an iterator: both share one position
 ```
 
 
